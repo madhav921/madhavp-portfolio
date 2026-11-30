@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
+      - name: Smoke-test every route
+        run: |
+          npm run start -- -p 3000 &
+          for i in $(seq 1 30); do curl -sf http://localhost:3000/ >/dev/null && break; sleep 1; done
+          fail=0
+          for r in / /about /experience /projects /skills /achievements /research /contact \
+                   /projects/pashu-aadhaar /projects/incident-triage /projects/stmtforge \
+                   /projects/smart-3d-vision /projects/edge-ai-clinical /projects/active-colloid-tracking \
+                   /sitemap.xml /robots.txt /opengraph-image.png /icon.svg; do
+            code=$(curl -s -o /dev/null -w "%{http_code}" "http://localhost:3000$r")
+            echo "$code $r"; [ "$code" = "200" ] || fail=1
+          done
+          code=$(curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/does-not-exist)
+          echo "$code /does-not-exist (expect 404)"; [ "$code" = "404" ] || fail=1
+          exit $fail
