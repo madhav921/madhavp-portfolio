@@ -235,7 +235,7 @@ export function ResumeButton({
     >
       <DownloadIcon />
       <span>
-        {label} <span className="text-fg-subtle/80">· {compact ? "coming soon" : pendingMessage.replace(/^Resume\s*/i, "")}</span>
+        {label} <span className="text-fg-subtle">· {compact ? "coming soon" : pendingMessage.replace(/^Resume\s*/i, "")}</span>
       </span>
     </span>
   );
