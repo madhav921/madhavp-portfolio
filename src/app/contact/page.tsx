@@ -15,7 +15,6 @@ export default function ContactPage() {
   const missing = [
     !links.email && "email (profile.socials.email)",
     !links.linkedin && "LinkedIn URL (profile.socials.linkedin)",
-    !links.resume && `resume PDF at public${profile.resumePath}`,
   ].filter(Boolean);
 
   return (

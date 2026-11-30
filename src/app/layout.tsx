@@ -87,7 +87,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <MotionProvider>
           <ScrollProgress />
-          <SiteHeader brand={profile.brand} items={navItems} resumeHref={links.resume} />
+          <SiteHeader brand={profile.brand} items={navItems} resumeHref={links.resume} resumePendingMessage={profile.resumePendingMessage} />
           <CommandPalette
             resumeHref={links.resume}
             github={links.github}

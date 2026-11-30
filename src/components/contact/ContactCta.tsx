@@ -1,6 +1,7 @@
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { profile } from "@/data/profile";
 import { getLinks } from "@/lib/site";
-import { ButtonLink, Container, Eyebrow } from "@/components/ui/primitives";
+import { ButtonLink, Container, Eyebrow, ResumeButton } from "@/components/ui/primitives";
 import { SocialIconRow } from "./SocialLinks";
 
 export function ContactCta() {
@@ -23,11 +24,7 @@ export function ContactCta() {
               <ButtonLink href="/contact" variant="primary">
                 Get in touch <ArrowRight className="h-4 w-4" aria-hidden />
               </ButtonLink>
-              {links.resume && (
-                <ButtonLink href={links.resume} download>
-                  <Download className="h-4 w-4" aria-hidden /> Resume
-                </ButtonLink>
-              )}
+              <ResumeButton href={links.resume} pendingMessage={profile.resumePendingMessage} />
             </div>
             <SocialIconRow className="mt-8 justify-center" />
           </div>

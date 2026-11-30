@@ -4,7 +4,6 @@ import {
   Bot,
   Boxes,
   Cpu,
-  Download,
   Dumbbell,
   Eye,
   Mountain,
@@ -20,6 +19,7 @@ import { getLinks } from "@/lib/site";
 import {
   ButtonLink,
   Container,
+  ResumeButton,
   Eyebrow,
   Section,
   SectionHeading,
@@ -119,12 +119,7 @@ export default function HomePage() {
                 Explore My Work
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
               </ButtonLink>
-              {links.resume && (
-                <ButtonLink href={links.resume} download>
-                  <Download className="h-4 w-4" aria-hidden />
-                  Download Resume
-                </ButtonLink>
-              )}
+              <ResumeButton href={links.resume} pendingMessage={profile.resumePendingMessage} label="Download Resume" />
               <ButtonLink href="/contact" variant="ghost">
                 Let’s Connect
               </ButtonLink>

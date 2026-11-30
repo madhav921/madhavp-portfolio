@@ -196,3 +196,55 @@ export function StatusDot({ className }: { className?: string }) {
     />
   );
 }
+
+/**
+ * Resume control: a download link when the PDF exists, otherwise a clearly
+ * disabled pill carrying the "coming soon" message (never a broken link).
+ */
+export function ResumeButton({
+  href,
+  pendingMessage,
+  label = "Resume",
+  compact,
+  className,
+}: {
+  href?: string;
+  pendingMessage: string;
+  label?: string;
+  /** Short pending text for tight spaces (e.g. the nav bar). */
+  compact?: boolean;
+  className?: string;
+}) {
+  if (href) {
+    return (
+      <a href={href} download className={cn(base, variants.secondary, className)}>
+        <DownloadIcon />
+        {label}
+      </a>
+    );
+  }
+  return (
+    <span
+      role="note"
+      aria-label={`${label}: ${pendingMessage}`}
+      title={pendingMessage}
+      className={cn(
+        "inline-flex min-h-11 cursor-default items-center gap-2 rounded-lg border border-dashed border-line-strong px-4 text-sm text-fg-subtle",
+        className,
+      )}
+    >
+      <DownloadIcon />
+      <span>
+        {label} <span className="text-fg-subtle/80">· {compact ? "coming soon" : pendingMessage.replace(/^Resume\s*/i, "")}</span>
+      </span>
+    </span>
+  );
+}
+
+function DownloadIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className="h-4 w-4 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+    </svg>
+  );
+}

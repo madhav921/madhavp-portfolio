@@ -1,6 +1,7 @@
 import { Download, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/icons";
 import { getLinks } from "@/lib/site";
+import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
 
 /** Icon-only social row. Only renders links that are configured. */
@@ -53,19 +54,28 @@ export function ContactList({ className }: { className?: string }) {
       value: links.github.replace(/^https?:\/\/(www\.)?/, ""),
       icon: <GithubIcon className="h-5 w-5" />,
     },
-    links.resume && {
+    {
       href: links.resume,
       label: "Resume",
-      value: "Download PDF",
+      value: links.resume ? "Download PDF" : profile.resumePendingMessage,
       icon: <Download className="h-5 w-5" aria-hidden />,
       download: true,
     },
-  ].filter(Boolean) as { href: string; label: string; value: string; icon: React.ReactNode; download?: boolean }[];
+  ].filter(Boolean) as { href?: string; label: string; value: string; icon: React.ReactNode; download?: boolean }[];
 
   return (
     <ul className={cn("grid gap-3", className)}>
       {rows.map((r) => (
         <li key={r.label}>
+          {!r.href ? (
+            <div role="note" className="flex min-h-16 items-center gap-4 rounded-[var(--radius)] border border-dashed border-line-strong px-5 py-4">
+              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-line text-fg-subtle">{r.icon}</span>
+              <span className="min-w-0">
+                <span className="block font-mono text-[11px] uppercase tracking-[0.2em] text-fg-subtle">{r.label}</span>
+                <span className="block text-fg-muted">{r.value}</span>
+              </span>
+            </div>
+          ) : (
           <a
             href={r.href}
             {...(r.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -80,6 +90,7 @@ export function ContactList({ className }: { className?: string }) {
               <span className="block truncate text-fg">{r.value}</span>
             </span>
           </a>
+          )}
         </li>
       ))}
     </ul>

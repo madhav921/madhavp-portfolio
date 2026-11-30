@@ -30,6 +30,7 @@ export interface Profile {
   primaryDomains: string[];
   socials: SocialLinks;
   resumePath: string;
+  resumePendingMessage: string;
   siteUrl: string;
   interests: Interest[];
   philosophy: { title: string; body: string }[];

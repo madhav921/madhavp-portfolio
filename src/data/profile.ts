@@ -4,11 +4,11 @@ import type { Profile } from "@/types";
  * Single source of truth for identity, links and site-wide copy.
  *
  * ⚠ VERIFY BEFORE LAUNCH
- *  - socials.linkedin and socials.email are intentionally unset: they could not
- *    be verified. Fill them in and the buttons appear everywhere automatically.
+ *  - socials.email is intentionally unset. Fill it in and the email buttons
+ *    appear everywhere automatically.
  *  - siteUrl: set NEXT_PUBLIC_SITE_URL in Vercel once the domain is final.
- *  - The resume download appears automatically once
- *    public/resume/Madhav_Penukonda_Resume.pdf exists.
+ *  - Until public/resume/Madhav_Penukonda_Resume.pdf exists, resume buttons show
+ *    `resumePendingMessage` instead of a download link.
  */
 export const profile: Profile = {
   brand: "MADHAV.P",
@@ -40,10 +40,12 @@ export const profile: Profile = {
   primaryDomains: ["AI / ML", "Software platforms", "Embedded systems", "Networking"],
   socials: {
     github: "https://github.com/madhav921",
-    linkedin: undefined, // e.g. "https://www.linkedin.com/in/<handle>/"
+    linkedin: "https://www.linkedin.com/in/madhav-penukonda-7b60b61bb/",
     email: undefined, // e.g. "madhav@example.com"
   },
   resumePath: "/resume/Madhav_Penukonda_Resume.pdf",
+  /** Shown in place of the download button until the PDF is added. */
+  resumePendingMessage: "Resume will be uploaded soon",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://madhavp-portfolio.vercel.app",
   interests: [
     {

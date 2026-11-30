@@ -4,7 +4,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Command, Download, Menu, X } from "lucide-react";
+import { Command, Menu, X } from "lucide-react";
+import { ResumeButton } from "@/components/ui/primitives";
 import { cn } from "@/lib/utils";
 import { openCommandPalette } from "./CommandPalette";
 
@@ -18,10 +19,12 @@ export function SiteHeader({
   brand,
   items,
   resumeHref,
+  resumePendingMessage,
 }: {
   brand: string;
   items: readonly NavItem[];
   resumeHref?: string;
+  resumePendingMessage: string;
 }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -114,16 +117,9 @@ export function SiteHeader({
           >
             <Command className="h-3.5 w-3.5" aria-hidden />K
           </button>
-          {resumeHref && (
-            <a
-              href={resumeHref}
-              download
-              className="hidden min-h-9 items-center gap-2 rounded-lg border border-line-strong px-3 text-sm text-fg transition-colors hover:border-accent/60 sm:inline-flex"
-            >
-              <Download className="h-4 w-4" aria-hidden />
-              Resume
-            </a>
-          )}
+          <span className="hidden xl:contents">
+            <ResumeButton href={resumeHref} pendingMessage={resumePendingMessage} compact className="min-h-9 px-3" />
+          </span>
           <Link
             href="/contact"
             className="hidden min-h-9 items-center rounded-lg bg-accent px-3 text-sm font-medium text-[#03201d] transition-colors hover:bg-accent-strong sm:inline-flex"
@@ -180,15 +176,7 @@ export function SiteHeader({
               })}
             </ul>
             <div className="mx-auto flex max-w-6xl gap-3 px-5 pb-8 sm:px-8">
-              {resumeHref && (
-                <a
-                  href={resumeHref}
-                  download
-                  className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-line-strong text-sm"
-                >
-                  <Download className="h-4 w-4" aria-hidden /> Resume
-                </a>
-              )}
+              <ResumeButton href={resumeHref} pendingMessage={resumePendingMessage} compact className="flex-1 justify-center" />
               <button
                 type="button"
                 onClick={() => {
