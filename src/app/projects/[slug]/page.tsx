@@ -28,7 +28,19 @@ export async function generateMetadata({ params }: PageProps<"/projects/[slug]">
     title: `${project.title} — ${project.subtitle}`,
     description: project.summary,
     alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: { title: `${project.title} · ${profile.brand}`, description: project.summary, type: "article" },
+    openGraph: {
+      title: `${project.title} · ${profile.brand}`,
+      description: project.summary,
+      type: "article",
+      url: `/projects/${project.slug}`,
+      images: [{ url: `/images/projects/${project.slug}/og.png`, width: 1200, height: 675, alt: project.coverAlt }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} · ${profile.brand}`,
+      description: project.summary,
+      images: [`/images/projects/${project.slug}/og.png`],
+    },
   };
 }
 

@@ -199,7 +199,7 @@ def vision():
     for (x,y,z,o) in pts:
         px,py=iso(x,y,z)
         col=ACC if o>0.5 else MUT
-        b.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="2.2" fill="{col}" fill-opacity="{o*R.uniform(0.4,1):.2f}"/>')
+        b.append(f'<circle cx="{px:.0f}" cy="{py:.0f}" r="2.2" fill="{col}" fill-opacity="{o*R.uniform(0.4,1):.1f}"/>')
     # bbox for box
     def cube(x0,x1,y0,y1,z0,z1,c):
         V=[iso(x,y,z) for x in (x0,x1) for y in (y0,y1) for z in (z0,z1)]
@@ -311,5 +311,10 @@ def colloid():
 
 for slug,fn in [("pashu-aadhaar",pashu),("incident-triage",triage),("stmtforge",stmt),("smart-3d-vision",vision),("edge-ai-clinical",edge),("active-colloid-tracking",colloid)]:
     d=os.path.join(OUT,slug); os.makedirs(d,exist_ok=True)
-    open(os.path.join(d,"cover.svg"),"w").write(fn())
-    print(slug, os.path.getsize(os.path.join(d,"cover.svg")))
+    svg=os.path.join(d,"cover.svg")
+    open(svg,"w").write(fn())
+    # PNG copy for Open Graph / Twitter previews (social sites don't render SVG).
+    import shutil, subprocess
+    if shutil.which("rsvg-convert"):
+        subprocess.run(["rsvg-convert","-w","1200",svg,"-o",os.path.join(d,"og.png")],check=True)
+    print(slug, os.path.getsize(svg))
