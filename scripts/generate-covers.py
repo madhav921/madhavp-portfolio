@@ -209,7 +209,7 @@ def vision():
     b.append(cube(105,235,-215,-85,0,210,"#e3b65b"))
     lx,ly=iso(-190,-160,150); b.append(f'<rect x="{lx-10:.0f}" y="{ly-44:.0f}" width="190" height="32" fill="#e3b65b"/><text x="{lx:.0f}" y="{ly-22:.0f}" font-family="{MONO}" font-size="17" fill="#1a1205">box · l × w × h</text>')
     lx,ly=iso(105,-215,210); b.append(f'<rect x="{lx-10:.0f}" y="{ly-44:.0f}" width="120" height="32" fill="#e3b65b"/><text x="{lx:.0f}" y="{ly-22:.0f}" font-family="{MONO}" font-size="17" fill="#1a1205">cylinder</text>')
-    b.append(label(80,110,"LiDAR DEPTH → 2.5D POINT CLOUD → PointNet"))
+    b.append(label(80,110,"DEPTH MAP → 2.5D POINT CLOUD → PointNet"))
     # robot arm
     base=(1180,720)
     j1=(1180,560); j2=(1310,420); j3=(1450,470); tip=(1470,540)
@@ -219,13 +219,11 @@ def vision():
         b.append(f'<line x1="{a[0]}" y1="{a[1]}" x2="{c[0]}" y2="{c[1]}" stroke="rgba(220,235,240,0.35)" stroke-width="2"/>')
     for j in (j1,j2,j3):
         b.append(f'<circle cx="{j[0]}" cy="{j[1]}" r="18" fill="#07090b" stroke="{ACC}" stroke-width="3"/>')
-    # charge port
-    b.append(f'<rect x="1440" y="560" width="110" height="120" rx="16" fill="#0c1013" stroke="{ACC}" stroke-width="2"/>')
-    b.append(f'<circle cx="1495" cy="620" r="32" fill="none" stroke="{ACC}" stroke-width="2"/>')
-    for (dx,dy) in [(-12,-10),(12,-10),(0,12),(-14,10),(14,10)]:
-        b.append(f'<circle cx="{1495+dx}" cy="{620+dy}" r="5" fill="{ACC}" fill-opacity="0.7"/>')
-    b.append(label(1110,140,"6-DOF ARM · EV CHARGING"))
-    return frame("smart-3d-vision","Smart 3D Vision & EV Charging","SMART 3D VISION // ROBOTICS",''.join(b))
+    # grasp target
+    b.append(f'<rect x="1440" y="580" width="90" height="90" rx="10" fill="#0c1013" stroke="{ACC}" stroke-width="2"/>')
+    b.append(f'<rect x="1430" y="570" width="110" height="110" rx="12" fill="none" stroke="#e3b65b" stroke-width="2" stroke-dasharray="8 6"/>')
+    b.append(label(1110,140,"GRASPING · 3D TARGET"))
+    return frame("humanoid-vision","Automi Humanoid Vision","HUMANOID VISION // TEAM HUMANOID",''.join(b))
 
 # 5. edge AI clinical
 def edge():
@@ -309,7 +307,53 @@ def colloid():
     b.append(f'<path d="M{" L".join(path)}" fill="none" stroke="{ACC}" stroke-width="3"/>')
     return frame("active-colloid-tracking","Active Colloid Tracking","RESEARCH // ACTIVE JANUS COLLOIDS",''.join(b))
 
-for slug,fn in [("pashu-aadhaar",pashu),("incident-triage",triage),("stmtforge",stmt),("smart-3d-vision",vision),("edge-ai-clinical",edge),("active-colloid-tracking",colloid)]:
+# 7. GIC financial intelligence
+def gic():
+    R=random.Random(7); b=[]
+    b.append(label(64,130,"COMMODITY FORECAST · SARIMAX + XGBOOST"))
+    x0,y0,w,h=64,160,620,330
+    b.append(f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="14" fill="#0c1013" stroke="rgba(220,235,240,0.2)" stroke-width="2"/>')
+    pts=[];v=0.5
+    for i in range(60):
+        v+=R.gauss(0,0.03); v=min(.85,max(.2,v)); pts.append((x0+20+i*7,y0+h-30-v*(h-60)))
+    hist=pts[:40]; fut=pts[39:]
+    up=[(x,y-6-(i*1.6)) for i,(x,y) in enumerate(fut)]; dn=[(x,y+6+(i*1.6)) for i,(x,y) in enumerate(fut)]
+    band='M'+' L'.join(f'{x:.0f} {y:.0f}' for x,y in up)+' L'+' L'.join(f'{x:.0f} {y:.0f}' for x,y in reversed(dn))+'Z'
+    b.append(f'<path d="{band}" fill="{ACC}" fill-opacity="0.15"/>')
+    b.append(f'<path d="M{" L".join(f"{x:.0f} {y:.0f}" for x,y in hist)}" fill="none" stroke="{FG}" stroke-width="3"/>')
+    b.append(f'<path d="M{" L".join(f"{x:.0f} {y:.0f}" for x,y in fut)}" fill="none" stroke="{ACC}" stroke-width="3" stroke-dasharray="10 6"/>')
+    b.append(f'<line x1="{hist[-1][0]:.0f}" y1="{y0+20}" x2="{hist[-1][0]:.0f}" y2="{y0+h-20}" stroke="{SUB}" stroke-dasharray="4 6"/>')
+    b.append(label(hist[-1][0]+12,y0+44,"80% CI",c=ACC,size=15))
+    for i,c in enumerate(["COPPER","ALUMINIUM","STEEL","RHODIUM","POLYPROPYLENE","+7"]):
+        b.append(f'<rect x="{x0+i*104}" y="{y0+h+22}" width="96" height="34" rx="8" fill="#0c1013" stroke="{ACC if i==0 else SUB}" stroke-opacity="0.6"/>')
+        b.append(f'<text x="{x0+i*104+48}" y="{y0+h+44}" text-anchor="middle" font-family="{MONO}" font-size="12" fill="{MUT}">{c}</text>')
+    b.append(arrow(700,330,760,330))
+    # waterfall
+    b.append(label(780,130,"DRIVER-BASED P&amp;L"))
+    bars=[("REV",260,0,ACC),("COGS",-150,260,"#f0716a"),("OPEX",-40,110,"#f0716a"),("EBIT",70,0,FG)]
+    base=470
+    for i,(n,val,start,c) in enumerate(bars):
+        x=790+i*78; top=base-max(start,start+val) if val>0 or n=="EBIT" else base-start
+        hgt=abs(val)
+        y=base-(start+val) if val>0 else base-start
+        b.append(f'<rect x="{x}" y="{y}" width="56" height="{hgt}" rx="6" fill="{c}" fill-opacity="0.75"/>')
+        b.append(f'<text x="{x+28}" y="{base+28}" text-anchor="middle" font-family="{MONO}" font-size="14" fill="{MUT}">{n}</text>')
+    b.append(f'<line x1="780" y1="{base}" x2="1110" y2="{base}" stroke="{SUB}"/>')
+    b.append(arrow(1120,330,1180,330))
+    # monte carlo histogram
+    b.append(label(1200,130,"MONTE CARLO · 10,000 RUNS"))
+    for i in range(26):
+        hgt=280*math.exp(-((i-13)/6)**2)
+        col="#f0716a" if i<4 else ACC
+        b.append(f'<rect x="{1200+i*13}" y="{470-hgt:.0f}" width="10" height="{hgt:.0f}" fill="{col}" fill-opacity="0.7"/>')
+    b.append(f'<line x1="1200" y1="470" x2="1540" y2="470" stroke="{SUB}"/>')
+    b.append(f'<text x="1206" y="500" font-family="{MONO}" font-size="14" fill="#f0716a">VaR 95%</text>')
+    b.append(box(780,560,760,90,None,None,stroke="rgba(67,217,200,0.45)"))
+    b.append(f'<text x="806" y="600" font-family="{MONO}" font-size="18" fill="{FG}">commodity shock  →  EBIT range  →  explanation</text>')
+    b.append(f'<text x="806" y="630" font-family="{MONO}" font-size="15" fill="{MUT}">FastAPI · Streamlit · audit trail · feature importance</text>')
+    return frame("gic-financial-intelligence","GIC Plan-to-Perform Engine","GIC // FINANCIAL INTELLIGENCE",''.join(b))
+
+for slug,fn in [("pashu-aadhaar",pashu),("incident-triage",triage),("stmtforge",stmt),("humanoid-vision",vision),("gic-financial-intelligence",gic),("edge-ai-clinical",edge),("active-colloid-tracking",colloid)]:
     d=os.path.join(OUT,slug); os.makedirs(d,exist_ok=True)
     svg=os.path.join(d,"cover.svg")
     open(svg,"w").write(fn())

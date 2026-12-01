@@ -25,6 +25,7 @@ export const awards: Award[] = [
 export const leadership: Leadership[] = [
   {
     role: "Team Head",
+    projectSlug: "humanoid-vision",
     organization: "Team Humanoid, IIT Kanpur",
     years: "2021 – 2023",
     points: [

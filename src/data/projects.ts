@@ -28,21 +28,24 @@ export const projects: Project[] = [
     title: "Pashu-Aadhaar",
     subtitle: "Serverless AI identity platform for livestock",
     summary:
-      "Biometric identity for cattle from muzzle images — YOLOv8 + CLIP embeddings, k-NN vector search and a voice GenAI health copilot on AWS serverless.",
+      "Biometric identity for cattle from muzzle prints — in-browser YOLOv8 detection, CLIP embeddings with k-NN vector search, and a voice GenAI veterinary copilot on AWS serverless.",
     categories: ["AI / ML", "Computer Vision", "Software Engineering"],
+    context: "Team project",
     coverImage: "/images/projects/pashu-aadhaar/cover.svg",
     coverAlt:
       "Illustration: an animal muzzle pattern scanned into a 512-dimensional embedding and matched against a vector index.",
     gallery: [],
     technologies: [
-      "React",
-      "AWS Lambda",
-      "Amazon SageMaker",
+      "React + TypeScript",
+      "ONNX Runtime Web",
       "YOLOv8",
-      "CLIP",
+      "Amazon SageMaker (CLIP)",
       "Amazon OpenSearch",
+      "AWS Lambda",
+      "API Gateway + Cognito",
+      "DynamoDB",
       "Amazon Bedrock",
-      "RAG",
+      "EventBridge",
     ],
     metrics: [
       { value: "99.5%", label: "mAP@50 muzzle detection" },
@@ -52,75 +55,82 @@ export const projects: Project[] = [
     ],
     highlights: [
       "Offline-capable React platform backed by 10 AWS Lambda functions and 10+ AWS services.",
-      "YOLOv8/CLIP-based animal biometric identification with 99.5% mAP@50 muzzle detection.",
-      "OpenSearch k-NN vector search over 512-dimensional biometric embeddings for sub-second verification.",
-      "Semantically chunked Bedrock RAG pipeline powering a voice-driven GenAI health copilot.",
+      "YOLOv8 cow and muzzle detection running in the browser via ONNX Runtime Web — 99.5% mAP@50 for muzzle detection, no server inference cost.",
+      "SageMaker CLIP embeddings (512-d) matched with OpenSearch similarity search for sub-second identity verification.",
+      "Semantically chunked Bedrock RAG pipeline powering a voice-driven GenAI veterinary copilot.",
+      "Fraud scoring, disease-outbreak monitoring and six role-based dashboards for farmers, agents, vets, insurers and government.",
     ],
     overview:
-      "Pashu-Aadhaar gives individual animals a verifiable digital identity using the muzzle — a biometric that, like a fingerprint, is unique per animal. A field app captures an image, a detector localizes the muzzle, an embedding model converts it into a 512-dimensional vector and a k-NN index finds the matching identity in under a second. A Bedrock-powered RAG copilot adds voice-driven health guidance on top of the same platform.",
+      "Pashu-Aadhaar gives individual animals a verifiable digital identity using the muzzle — a biometric that, like a fingerprint, is unique per animal. The field app detects the cow and its muzzle directly in the browser, a CLIP model on SageMaker turns the muzzle print into an embedding, and OpenSearch finds the matching identity in under a second. A Bedrock-powered copilot adds voice-driven veterinary guidance on top of the same platform.",
     problem:
-      "Identifying an individual animal reliably — for records, health tracking or verification — needs an identifier that can't be lost or swapped, and a system that works where connectivity is poor.",
+      "Identifying an individual animal reliably — for records, insurance, loans or health tracking — needs an identifier that can't be lost or swapped, and a system that works from a phone in the field.",
     whyItMatters:
-      "A biometric identity tied to an animal’s health history makes records trustworthy, and field users need it to work from a phone with intermittent connectivity.",
+      "A biometric identity tied to an animal’s health and insurance history makes records trustworthy and reduces fraud, and field users need it to work on everyday devices with patchy connectivity.",
     solution:
-      "Treat the muzzle pattern as a biometric. Detect it with YOLOv8, embed it with CLIP into a 512-d vector, and resolve identity with k-NN search in OpenSearch — all behind a serverless AWS backend, with an offline-capable React client and a RAG copilot for health questions.",
+      "Treat the muzzle pattern as a biometric. Detect the cow and muzzle in the browser with YOLOv8 (ONNX Runtime Web), embed the muzzle with CLIP on SageMaker, and resolve identity with vector similarity search in OpenSearch — behind a serverless AWS backend with a Bedrock GenAI copilot.",
     architecture: {
-      caption: "Capture → detect → embed → match, with a parallel GenAI copilot path.",
+      caption: "Detect in the browser → embed on SageMaker → match in OpenSearch, with a parallel GenAI copilot path.",
       stages: [
         {
           label: "Client",
-          nodes: [{ label: "React app", detail: "offline-capable capture" }],
-        },
-        {
-          label: "Serverless API",
-          nodes: [{ label: "AWS Lambda", detail: "10 functions · 10+ AWS services" }],
-        },
-        {
-          label: "Vision models",
           nodes: [
-            { label: "YOLOv8", detail: "muzzle detection · SageMaker" },
-            { label: "CLIP", detail: "512-d embedding" },
+            { label: "React + TypeScript", detail: "offline-capable · 7 languages" },
+            { label: "YOLOv8 (ONNX Web)", detail: "cow + muzzle detection in-browser" },
           ],
         },
         {
-          label: "Identity match",
-          nodes: [{ label: "OpenSearch k-NN", detail: "vector search · sub-second" }],
+          label: "Serverless API",
+          nodes: [
+            { label: "API Gateway + Cognito", detail: "JWT auth · 6 roles" },
+            { label: "AWS Lambda", detail: "10 functions" },
+          ],
+        },
+        { label: "Embed", nodes: [{ label: "SageMaker CLIP", detail: "512-d muzzle embedding" }] },
+        {
+          label: "Identity & data",
+          nodes: [
+            { label: "OpenSearch", detail: "vector similarity · sub-second" },
+            { label: "DynamoDB + S3", detail: "records · images" },
+          ],
         },
       ],
       supporting: [
-        { label: "Amazon Bedrock RAG", detail: "semantic chunking → voice health copilot" },
+        { label: "Amazon Bedrock", detail: "RAG veterinary copilot · voice in/out" },
+        { label: "EventBridge", detail: "scheduled outbreak monitoring" },
       ],
     },
     implementation: [
-      "Muzzle detection model (YOLOv8) hosted for inference on Amazon SageMaker.",
-      "CLIP-based encoder producing 512-dimensional biometric embeddings per muzzle crop.",
-      "OpenSearch k-NN index used as the identity store for nearest-neighbour verification.",
-      "10 AWS Lambda functions orchestrating capture, inference, search and copilot flows.",
-      "Bedrock RAG pipeline with semantic chunking feeding a voice-driven assistant.",
+      "In-browser YOLOv8 cow detection and a custom muzzle detector via ONNX Runtime Web, with guided multi-step enrollment capture.",
+      "CLIP embeddings on SageMaker combining muzzle, body and texture features; OpenSearch similarity search with a fixed match threshold.",
+      "Serverless backend: API Gateway with a Cognito authorizer, 10 Lambda functions, DynamoDB tables and S3 for images.",
+      "Bedrock-based veterinary copilot with semantic-chunked RAG, voice input (Web Speech API) and spoken responses.",
+      "Five-part fraud score (agent behaviour, device trust, location, image quality, duplicate embeddings) and EventBridge-scheduled outbreak detection.",
     ],
     decisions: [
       {
         title: "Embeddings + vector search instead of a closed-set classifier",
-        body: "New animals can be enrolled by inserting a vector — no retraining per animal — and verification becomes a nearest-neighbour lookup.",
+        body: "New animals are enrolled by inserting a vector — no retraining per animal — and verification becomes a nearest-neighbour lookup.",
+      },
+      {
+        title: "Detection in the browser",
+        body: "Running YOLOv8 through ONNX Runtime Web removes server inference cost and gives agents real-time overlays while capturing.",
       },
       {
         title: "Serverless backend",
-        body: "Lambda functions keep the platform pay-per-use and let each capability (inference, search, copilot) scale independently.",
-      },
-      {
-        title: "Offline-capable client",
-        body: "The React client is designed to keep working with poor connectivity in the field.",
+        body: "Lambda functions keep the platform pay-per-use and let each capability (enrollment, search, copilot, monitoring) scale independently.",
       },
     ],
     challenges: {
       placeholder:
-        "Add 2–3 concrete engineering challenges (e.g. image quality in the field, embedding threshold tuning, cold starts).",
+        "Add 2–3 concrete engineering challenges (e.g. image quality in the field, match-threshold tuning, cold starts).",
     },
     results: [
       "99.5% mAP@50 for muzzle detection.",
       "Sub-second identity verification over 512-d embeddings.",
-      "Voice-driven GenAI health copilot on a semantically chunked RAG pipeline.",
+      "Voice-driven GenAI veterinary copilot on a semantically chunked RAG pipeline.",
     ],
+    githubUrl: "https://github.com/madhav921/Livestock-Track-AI",
+    githubLabel: "GitHub (team repo)",
   },
   {
     slug: "incident-triage",
@@ -216,7 +226,7 @@ export const projects: Project[] = [
   },
   {
     slug: "stmtforge",
-    order: 3,
+    order: 6,
     featured: true,
     title: "StmtForge",
     subtitle: "Privacy-first financial statement parser · open source",
@@ -330,7 +340,7 @@ export const projects: Project[] = [
   },
   {
     slug: "revac",
-    order: 4,
+    order: 3,
     featured: true,
     title: "REVAC",
     subtitle: "Robotic Electric Vehicle Autonomous Charger · Inter IIT Gold",
@@ -469,69 +479,166 @@ export const projects: Project[] = [
       "Vision stack: 92% port detection, 97% depth accuracy, 0.45° orientation MSE.",
       "Mechanical design: 31% weight reduction from the internal truss, 0.45 mm maximum deformation under 200 Nm, 1.12 Wh per charging cycle.",
     ],
+    githubUrl: "https://github.com/madhav921/ccs2-port-detection",
+    githubLabel: "GitHub (computer vision)",
   },
   {
-    slug: "smart-3d-vision",
+    slug: "humanoid-vision",
     order: 5,
     featured: false,
-    title: "Smart 3D Vision",
-    subtitle: "LiDAR depth maps, point clouds and PointNet",
+    title: "Automi Humanoid Vision",
+    subtitle: "Robot perception for Team Humanoid, IIT Kanpur",
     summary:
-      "3D perception from LiDAR depth maps and 2.5D point clouds — object segmentation, dimension estimation and PointNet classification.",
-    categories: ["Computer Vision", "AI / ML"],
-    context: "Inter IIT Tech Meet",
-    coverImage: "/images/projects/smart-3d-vision/cover.svg",
-    coverAlt:
-      "Illustration: a point cloud with segmented objects and bounding boxes beside a robotic arm reaching an EV charging port.",
+      "Computer vision for Team Humanoid’s biped Automi — ROS + OpenCV perception for FIRA HuroCup events, and 3D perception from depth maps and point clouds with PointNet classification for grasping.",
+    categories: ["Computer Vision", "Embedded / Robotics", "AI / ML"],
+    context: "Team Humanoid, IIT Kanpur · 2021 – 2023",
+    coverImage: "/images/projects/humanoid-vision/cover.svg",
+    coverAlt: "Illustration: a point cloud with segmented, measured objects beside a robot arm reaching for a target object.",
     gallery: [],
-    technologies: ["Python", "LiDAR", "Point clouds", "PointNet"],
+    technologies: ["Python", "ROS", "OpenCV", "Depth maps", "Point clouds", "PointNet", "NumPy"],
     metrics: [
       { value: "90.8%", label: "PointNet 4-class accuracy" },
-      { value: "2.5D", label: "point clouds from depth maps" },
+      { value: "5", label: "FIRA HuroCup event pipelines" },
+      { value: "ROS", label: "vision ↔ motion integration" },
     ],
     highlights: [
-      "Processed LiDAR depth maps and 2.5D point clouds.",
-      "Object segmentation and dimensional estimation from depth data.",
+      "FIRA HuroCup event vision in ROS + OpenCV: archery, marathon, sprint, weightlifting and obstacle run.",
+      "Archery: segmenting the rotating target, estimating its centre and angular velocity, and timing the shot.",
+      "Marathon and sprint: contour-based line tracking and line fitting to keep the biped on course; colour-threshold obstacle detection.",
+      "Grasping: converting depth maps into 2.5D point clouds, segmenting and measuring objects.",
       "Trained PointNet for four-class 3D object classification at 90.8% accuracy.",
     ],
     overview:
-      "3D perception work from the Inter IIT Tech Meets: depth data from a LiDAR sensor is converted to point clouds, objects are segmented and measured, and a PointNet model classifies them. The companion robotics work — the REVAC charging arm — has its own case study.",
+      "Automi is Team Humanoid’s biped robot, built to compete in FIRA HuroCup events that mimic everyday human tasks. As Team Head for AI & Electronics, I worked on its perception: ROS nodes that turn camera frames into targets, lines and obstacles for each event, and a grasping track that moves from 2D images to 3D understanding with depth maps, point clouds and PointNet.",
     problem:
-      "Machines that handle physical objects need to know what an object is, where it is and how big it is — from raw depth data rather than clean images.",
+      "A walking humanoid has a shaky, low-mounted camera and limited compute, yet every event needs fast, reliable perception — a moving target to hit, a line to follow, weights to find, obstacles to avoid.",
     whyItMatters:
-      "Reliable 3D perception is the foundation for automation tasks like measuring items or guiding a robot to a target.",
+      "Perception is what turns a biped that can walk into one that can compete — and 3D understanding is the prerequisite for grasping and manipulation.",
     solution:
-      "A depth-to-point-cloud pipeline with segmentation and dimension estimation, and a PointNet classifier for object type.",
+      "Lightweight, event-specific OpenCV pipelines published as ROS topics to the motion stack, and a depth-to-point-cloud pipeline with segmentation, dimension estimation and a PointNet classifier for grasping.",
     architecture: {
-      caption: "From depth sensing to 3D understanding.",
+      caption: "Camera → event-specific perception → ROS topics → motion, with a 3D track for grasping.",
       stages: [
-        { label: "Sensing", nodes: [{ label: "LiDAR depth maps" }] },
-        { label: "Geometry", nodes: [{ label: "2.5D point cloud" }] },
+        { label: "Sense", nodes: [{ label: "Camera frames", detail: "RGB / depth" }] },
         {
-          label: "Perception",
+          label: "Perceive",
           nodes: [
-            { label: "Segmentation", detail: "per-object clusters" },
-            { label: "Dimension estimation" },
+            { label: "HuroCup pipelines", detail: "thresholding · contours · line fit" },
+            { label: "Point clouds", detail: "depth → 2.5D · segmentation" },
           ],
         },
-        { label: "Classification", nodes: [{ label: "PointNet", detail: "4 classes · 90.8%" }] },
+        {
+          label: "Understand",
+          nodes: [
+            { label: "Targets & lines", detail: "centre · angular velocity · heading" },
+            { label: "PointNet", detail: "4 classes · 90.8%" },
+          ],
+        },
+        { label: "Act", nodes: [{ label: "ROS motion stack", detail: "gait · aim · grasp" }] },
       ],
     },
-    implementation: {
-      placeholder: "Add implementation details (sensor, segmentation method) and which Inter IIT problem statement this was.",
-    },
-    decisions: {
-      placeholder: "Add 2–3 engineering decisions (e.g. why PointNet, how dimensions were estimated).",
-    },
+    implementation: [
+      "Archery: HSV thresholding and contour moments locate the rotating target; its angular velocity is measured to time the shot.",
+      "Marathon / sprint: thresholded contours and cv2.fitLine give the line’s position and heading for steering.",
+      "Obstacle run and weightlifting: tunable colour segmentation and bounding-rectangle detection, published as ROS direction commands.",
+      "Grasping-I: depth images converted to point clouds, objects segmented and measured, and classified with PointNet.",
+    ],
+    decisions: [
+      {
+        title: "Classical CV on the robot",
+        body: "Thresholding and contour pipelines run in real time on the robot’s limited onboard compute, where heavier deep models could not.",
+      },
+      {
+        title: "ROS as the contract",
+        body: "Each event’s vision node publishes simple topics (coordinates, directions), so perception and motion teams could work independently.",
+      },
+    ],
     challenges: {
-      placeholder: "Add concrete challenges (noise in depth data, occlusion, etc.).",
+      placeholder: "Add challenges (camera shake while walking, lighting at competition venues, compute limits).",
     },
-    results: ["90.8% accuracy for four-class 3D object classification with PointNet."],
+    results: [
+      "Perception pipelines for five FIRA HuroCup events on Automi.",
+      "90.8% accuracy for four-class 3D object classification with PointNet.",
+    ],
+    githubUrl: "https://github.com/madhav921/Team_Humanoid_Self",
+    githubLabel: "GitHub (Grasping-I)",
+  },
+  {
+    slug: "gic-financial-intelligence",
+    order: 4,
+    featured: true,
+    title: "GIC Plan-to-Perform Engine",
+    subtitle: "Commodity forecasting & financial intelligence platform",
+    summary:
+      "Turns commodity-market signals into P&L impact: SARIMAX + XGBoost forecasts for 12 commodities, a driver-based P&L model, 10,000-run Monte Carlo risk and an explainable executive dashboard.",
+    categories: ["AI / ML", "Software Engineering"],
+    context: "Built at Jaguar Land Rover · public version",
+    coverImage: "/images/projects/gic-financial-intelligence/cover.svg",
+    coverAlt: "Illustration: commodity price forecasts with confidence bands feeding a P&L waterfall and a Monte Carlo risk distribution.",
+    gallery: [],
+    technologies: ["Python", "XGBoost", "SARIMAX", "Monte Carlo", "Polars + Parquet", "FastAPI", "Streamlit", "Plotly", "pytest"],
+    metrics: [
+      { value: "12", label: "commodities forecast" },
+      { value: "7%", label: "best MAPE (backtest)" },
+      { value: "10,000", label: "Monte Carlo runs" },
+      { value: "<1 s", label: "shock → EBIT recalculation" },
+    ],
+    highlights: [
+      "SARIMAX + XGBoost ensemble forecasts for 12 commodities, with regime detection and adaptive weighting.",
+      "Driver-based financial model: revenue with price elasticity, BOM-weighted COGS and monthly P&L.",
+      "10,000-run Monte Carlo simulation for EBIT ranges, VaR and CVaR, plus scenario and hedge analysis.",
+      "Governance layer: audit trail, feature-importance explainability and narrative reports.",
+      "FastAPI service and Streamlit dashboard; real market data from Yahoo Finance, FRED and CCXT; pytest suite.",
+    ],
+    overview:
+      "GIC is a five-layer planning engine — data, predictive models, financial drivers, simulation and governance — that translates movements in commodity markets into quantified, explainable P&L impact. It is the public version of the financial intelligence work I built at Jaguar Land Rover, running on real market data and synthetic, calibrated financials.",
+    problem:
+      "Commodity price swings move automotive EBIT, but finance teams typically see the impact days after the market moves and make hedging calls on intuition.",
+    whyItMatters:
+      "Quantifying the P&L effect of a commodity shock in seconds — with honest uncertainty ranges — makes planning and hedging decisions faster and defensible.",
+    solution:
+      "Forecast each commodity with a SARIMAX + XGBoost ensemble, push forecasts through a driver-based P&L model, and run Monte Carlo simulation to express results as probabilistic ranges with explanations.",
+    architecture: {
+      caption: "Five layers: data → forecasts → financial drivers → simulation → governance.",
+      stages: [
+        { label: "Data", nodes: [{ label: "Market data", detail: "Yahoo Finance · FRED · CCXT" }, { label: "Polars + Parquet", detail: "pipeline · cache" }] },
+        { label: "Forecast", nodes: [{ label: "SARIMAX + XGBoost", detail: "12 commodities · regime-aware" }] },
+        { label: "Financials", nodes: [{ label: "Driver-based P&L", detail: "elasticity · BOM-weighted COGS" }] },
+        { label: "Risk", nodes: [{ label: "Monte Carlo", detail: "10,000 runs · VaR / CVaR" }] },
+        { label: "Serve", nodes: [{ label: "FastAPI + Streamlit", detail: "explainability · reports" }] },
+      ],
+    },
+    implementation: [
+      "Eight-stage commodity pipeline: fetch, clean, feature engineering, regime detection (Hurst exponent), ensemble training and backtesting.",
+      "Revenue, COGS and P&L generators driven by forecast commodity indices and demand forecasts.",
+      "Scenario engine with preset shocks, hedge optimisation and risk metrics from 10,000 simulations.",
+      "Immutable audit logs and an explainability engine producing feature importance and narrative summaries.",
+    ],
+    decisions: [
+      {
+        title: "Ensemble of statistical and ML models",
+        body: "SARIMAX captures seasonality and trend; XGBoost captures non-linear drivers — blended with regime-aware weighting.",
+      },
+      {
+        title: "Ranges, not point estimates",
+        body: "Monte Carlo turns forecasts into calibrated confidence intervals, so decisions account for uncertainty.",
+      },
+    ],
+    challenges: [
+      "Forecast accuracy varies widely by commodity — stable metals forecast well, volatile ones like natural gas do not.",
+      "Keeping recalculation interactive while running thousands of simulations.",
+    ],
+    results: [
+      "Backtested MAPE as low as 7% on the most stable commodities.",
+      "Commodity shock to EBIT recalculation in under a second in the dashboard.",
+    ],
+    githubUrl: "https://github.com/madhav921/GIC_Financial_Intelligence",
+    documentationUrl: "https://github.com/madhav921/GIC_Financial_Intelligence/blob/main/docs/ARCHITECTURE_GUIDE.md",
   },
   {
     slug: "edge-ai-clinical",
-    order: 6,
-    featured: true,
+    order: 7,
+    featured: false,
     title: "Edge-AI Clinical Vision",
     subtitle: "Thermal-imaging diagnostics on the edge",
     summary:
@@ -593,7 +700,7 @@ export const projects: Project[] = [
   },
   {
     slug: "active-colloid-tracking",
-    order: 8,
+    order: 9,
     featured: false,
     title: "Active Colloid Tracking",
     subtitle: "Computer vision for soft-matter research",
@@ -649,7 +756,7 @@ export const projects: Project[] = [
   },
   {
     slug: "brahma",
-    order: 7,
+    order: 8,
     featured: false,
     title: "BRAHMA",
     subtitle: "Biometric Rapid Automatic Health Monitoring Assistant · Inter IIT Silver",
@@ -733,6 +840,171 @@ export const projects: Project[] = [
     results: [
       "Silver Medal — Silicon Labs Social Entrepreneurship Challenge, Inter IIT Tech Meet 10.0.",
       "Working prototype monitoring six vitals, with a mobile app, risk scoring and a business plan.",
+    ],
+    githubUrl: "https://github.com/madhav921/InterIIT_Tech_Meet_10.0_BRAMHA",
+    resources: [
+      {
+        label: "Mid-evaluation report (PDF)",
+        href: "https://github.com/madhav921/InterIIT_Tech_Meet_10.0_BRAMHA/blob/main/HP_SL_T10_mid.pdf",
+      },
+      {
+        label: "Final presentation (PDF)",
+        href: "https://github.com/madhav921/InterIIT_Tech_Meet_10.0_BRAMHA/blob/main/Inter%20IIT%20Tech%20Meet%2010.0.pdf",
+      },
+    ],
+  },
+  {
+    slug: "fifa-dashboard",
+    order: 10,
+    featured: false,
+    title: "FIFA Visual Analytics Dashboard",
+    subtitle: "Interactive D3 dashboard for 140K+ player records",
+    summary:
+      "Linked, interactive visualisations of FIFA 15–22 player data — choropleth map, league bars, sunburst, parallel coordinates and word cloud — for scouting and exploration.",
+    categories: ["Software Engineering"],
+    context: "CS661 Big Data Visual Analytics · IIT Kanpur · team of 9",
+    coverImage: "/images/projects/fifa-dashboard/cover.webp",
+    coverAlt: "Screenshot of the FIFA dashboard with a world map, sunburst, league bar chart, word cloud and parallel coordinates.",
+    gallery: [
+      {
+        src: "/images/projects/fifa-dashboard/sunburst.webp",
+        alt: "Sunburst chart of players by position group and position.",
+        caption: "Position-based sunburst — my contribution.",
+        illustrative: false,
+      },
+      {
+        src: "/images/projects/fifa-dashboard/parallel-coordinates.webp",
+        alt: "Parallel coordinates plot of age, dribbling, pace, rating and wage.",
+        caption: "Parallel coordinates with brushing and dragging.",
+        illustrative: false,
+      },
+      {
+        src: "/images/projects/fifa-dashboard/architecture.webp",
+        alt: "Diagram of the Flask app.py routing year and selection events to the JavaScript chart modules.",
+        caption: "Event flow between the Flask backend and linked chart modules.",
+        illustrative: false,
+      },
+    ],
+    technologies: ["D3.js", "JavaScript", "Python", "Flask", "Pandas", "GeoJSON"],
+    metrics: [
+      { value: "8", label: "FIFA editions (15–22)" },
+      { value: "110", label: "attributes per player" },
+      { value: "5", label: "linked chart types" },
+    ],
+    highlights: [
+      "Merged FIFA 15–22 player data (~19K players per edition, 110 attributes) keyed on player ID, with cleaning and imputation.",
+      "Linked views: choropleth map, league bar chart, position sunburst, parallel coordinates and a rating-weighted word cloud.",
+      "Brushing, zooming, dragging and year selection, with consistent colour coding across views.",
+      "My part: the sunburst chart, overall layout design and integrating the views.",
+    ],
+    overview:
+      "A course project for CS661 (Big Data Visual Analytics) at IIT Kanpur: an interactive dashboard that helps scouts and fans explore where players come from, which leagues they play in, and how their attributes compare.",
+    problem: "Player data has dozens of attributes across years and leagues, which is hard to explore in tables.",
+    whyItMatters: "Linked, interactive views make it quick to find players with a desired profile — useful for scouting and analysis.",
+    solution:
+      "A Flask backend serves per-year data; D3 views are linked so a selection in one (country, league, position, attribute range) filters the rest.",
+    architecture: {
+      caption: "Flask serves the data; D3 modules exchange selection events.",
+      stages: [
+        { label: "Data", nodes: [{ label: "FIFA 15–22 CSVs", detail: "merged · cleaned" }] },
+        { label: "Backend", nodes: [{ label: "Flask app.py", detail: "year & selection requests" }] },
+        {
+          label: "Views",
+          nodes: [
+            { label: "Map · bars · sunburst", detail: "D3.js" },
+            { label: "PCP · word cloud", detail: "brushing · dragging" },
+          ],
+        },
+      ],
+    },
+    implementation: [
+      "Data merged across editions by player ID, cleaned, imputed and joined with GeoJSON for the world map.",
+      "Selection listeners per view (country, ring, bar, word, brush) send requests to Flask, which returns filtered data to every chart.",
+    ],
+    decisions: [
+      {
+        title: "Linked views over a single complex chart",
+        body: "Each chart answers one question well; linking them lets users combine filters without a complex UI.",
+      },
+    ],
+    challenges: ["Keeping five views consistent and responsive while filters change across years."],
+    results: ["Working interactive dashboard with a project report documenting design and contributions."],
+    githubUrl: "https://github.com/madhav921/CS661-FIFA-Dashboard-Project",
+    resources: [
+      {
+        label: "Project report (PDF)",
+        href: "https://github.com/madhav921/CS661-FIFA-Dashboard-Project/blob/main/CS661_Project_Report_Group3.pdf",
+      },
+    ],
+  },
+  {
+    slug: "meshmerize",
+    order: 11,
+    featured: false,
+    title: "Meshmerize Line-Maze Robot",
+    subtitle: "Autonomous maze-solving line follower · Techfest IIT Bombay",
+    summary:
+      "A line-following robot that maps a maze on a dry run and replays the shortest path on the actual run — Arduino Mega, line-following sensor array and encoder motors.",
+    categories: ["Embedded / Robotics"],
+    context: "Techfest IIT Bombay 2021 · IIT Kanpur team",
+    coverImage: "/images/projects/meshmerize/cover.webp",
+    coverAlt: "Photo of the assembled line-following robot with Arduino Mega, motor driver and sensor array on an acrylic chassis.",
+    gallery: [
+      {
+        src: "/images/projects/meshmerize/cad.webp",
+        alt: "CAD render of the robot chassis with wheels, casters and mounting bracket.",
+        caption: "CAD model of the chassis.",
+        illustrative: false,
+      },
+      {
+        src: "/images/projects/meshmerize/assembled.webp",
+        alt: "Photo of the fully assembled mechanical build.",
+        caption: "Mechanical assembly.",
+        illustrative: false,
+      },
+    ],
+    technologies: ["Arduino Mega", "C++", "Line-following sensors", "Encoder motors", "Motor driver", "Fusion 360"],
+    metrics: [
+      { value: "2-phase", label: "dry run → actual run" },
+      { value: "Arduino", label: "Mega controller" },
+    ],
+    highlights: [
+      "Acrylic chassis sized to competition constraints, 42 mm wheels with N20 encoder gear motors.",
+      "Line-following sensor array with an Arduino Mega and motor driver.",
+      "Dry-run maze exploration, then shortest-path replay on the actual run.",
+      "Custom flex-printed arena for testing; modular algorithm development.",
+    ],
+    overview:
+      "Meshmerize at Techfest, IIT Bombay asks teams to build an autonomous robot that follows a white line through a maze: explore it once in a dry run, then use what it learned to finish the actual run as fast as possible.",
+    problem: "Navigate an unknown line maze autonomously and finish the second run in minimum time.",
+    whyItMatters: "It combines embedded control, sensing and path optimisation under tight hardware constraints.",
+    solution:
+      "A compact differential-drive bot with a line sensor array; a dry-run algorithm records turns at junctions, and the actual-run algorithm replays an optimised path.",
+    architecture: {
+      caption: "Sense → localise on the line → decide at junctions → drive.",
+      stages: [
+        { label: "Sense", nodes: [{ label: "LFS array", detail: "line position" }] },
+        { label: "Control", nodes: [{ label: "Arduino Mega", detail: "line following · junction logic" }] },
+        { label: "Plan", nodes: [{ label: "Dry run → actual run", detail: "record · optimise · replay" }] },
+        { label: "Actuate", nodes: [{ label: "Encoder motors", detail: "via motor driver" }] },
+      ],
+    },
+    implementation: {
+      placeholder: "Add your role in the team and algorithm details (line-position calculation, path optimisation).",
+    },
+    decisions: {
+      placeholder: "Add engineering decisions (sensor count, PID tuning, path shortening rules).",
+    },
+    challenges: {
+      placeholder: "Add challenges (junction detection, speed vs. stability).",
+    },
+    results: ["Competition submission with full documentation, CAD and run video."],
+    githubUrl: "https://github.com/madhav921/Meshmerize_TechfestIITB",
+    resources: [
+      {
+        label: "Documentation (PDF)",
+        href: "https://github.com/madhav921/Meshmerize_TechfestIITB/blob/main/Abstract_MM-222116.pdf",
+      },
     ],
   },
 ];

@@ -69,6 +69,10 @@ export const experience: Experience[] = [
       "gPTP",
       "IEEE 1722 AVTP",
     ],
+    links: [
+      { label: "Financial intelligence platform — public version (GitHub)", href: "https://github.com/madhav921/GIC_Financial_Intelligence" },
+      { label: "GIC case study", href: "/projects/gic-financial-intelligence" },
+    ],
   },
   {
     slug: "brilliant-mode",
@@ -115,6 +119,9 @@ export const experience: Experience[] = [
       },
     ],
     technologies: ["Python", "CNN-VAE", "XGBoost", "MNE", "Fourier analysis", "ARIMA"],
+    links: [
+      { label: "Epilepsy prediction notebooks (GitHub, public EEG datasets)", href: "https://github.com/madhav921/epilepsy_prediction" },
+    ],
   },
 ];
 

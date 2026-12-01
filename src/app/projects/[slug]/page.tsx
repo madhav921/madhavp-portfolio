@@ -71,13 +71,14 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   const next = sortedProjects[(idx + 1) % sortedProjects.length];
 
   const resources = [
-    project.githubUrl && { href: project.githubUrl, label: "GitHub repository", icon: <GithubIcon className="h-4 w-4" /> },
+    project.githubUrl && { href: project.githubUrl, label: project.githubLabel ?? "GitHub repository", icon: <GithubIcon className="h-4 w-4" /> },
     project.packageUrl && { href: project.packageUrl, label: "PyPI package", icon: <Package className="h-4 w-4" aria-hidden /> },
     project.liveDemoUrl && { href: project.liveDemoUrl, label: "Live demo", icon: <ExternalLink className="h-4 w-4" aria-hidden /> },
     project.documentationUrl && { href: project.documentationUrl, label: "Documentation", icon: <FileText className="h-4 w-4" aria-hidden /> },
     project.paperUrl && { href: project.paperUrl, label: "Publication", icon: <BookOpen className="h-4 w-4" aria-hidden /> },
     project.writeupUrl && { href: project.writeupUrl, label: "Technical write-up", icon: <FileText className="h-4 w-4" aria-hidden /> },
     project.videoUrl && { href: project.videoUrl, label: "Video", icon: <PlayCircle className="h-4 w-4" aria-hidden /> },
+    ...(project.resources ?? []).map((r) => ({ href: r.href, label: r.label, icon: <FileText className="h-4 w-4" aria-hidden /> })),
   ].filter(Boolean) as { href: string; label: string; icon: React.ReactNode }[];
 
   const { problem, whyItMatters, solution, implementation, decisions, challenges } = project;

@@ -103,6 +103,11 @@ export default function AchievementsPage() {
                   </li>
                 ))}
               </ul>
+              {l.projectSlug && (
+                <div className="mt-5">
+                  <TextLink href={`/projects/${l.projectSlug}`}>View related project</TextLink>
+                </div>
+              )}
               <ul className="mt-6 flex flex-wrap gap-1.5">
                 {l.focus.map((f) => (
                   <li key={f}>

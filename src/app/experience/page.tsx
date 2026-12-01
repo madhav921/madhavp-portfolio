@@ -3,6 +3,7 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import { experience, formatRange } from "@/data/experience";
 import { Section, SectionHeading, Tag } from "@/components/ui/primitives";
 import { CompanyMark } from "@/components/experience/CompanyMark";
+import { GithubIcon } from "@/components/ui/icons";
 import { CareerTimeline } from "@/components/experience/CareerTimeline";
 import { Reveal } from "@/components/animations/Reveal";
 import { ContactCta } from "@/components/contact/ContactCta";
@@ -99,6 +100,23 @@ export default function ExperiencePage() {
                     </section>
                   ))}
                 </div>
+
+                {e.links && e.links.length > 0 && (
+                  <ul className="relative mt-6 flex flex-wrap gap-2" aria-label="Related links">
+                    {e.links.map((l) => (
+                      <li key={l.href}>
+                        <a
+                          href={l.href}
+                          {...(l.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                          className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-line-strong px-3 text-sm text-fg-muted transition-colors hover:border-accent/60 hover:text-fg"
+                        >
+                          {l.href.includes("github.com") ? <GithubIcon className="h-4 w-4" /> : <ArrowUpRight className="h-4 w-4" aria-hidden />}
+                          {l.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
 
                 <ul className="relative mt-6 flex flex-wrap gap-1.5" aria-label="Technologies">
                   {e.technologies.map((t) => (

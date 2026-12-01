@@ -57,6 +57,8 @@ export interface Experience {
   responsibilities?: string[];
   achievementGroups: AchievementGroup[];
   technologies: string[];
+  /** Verified related links (code, reports). */
+  links?: { label: string; href: Url }[];
   primary?: boolean;
 }
 
@@ -131,6 +133,10 @@ export interface Project {
   challenges: Content<string[]>;
   results: string[];
   githubUrl?: Url;
+  /** Overrides the "GitHub" button label, e.g. "GitHub (team repo)". */
+  githubLabel?: string;
+  /** Extra verified links: reports, decks, papers. */
+  resources?: { label: string; href: Url }[];
   liveDemoUrl?: Url;
   documentationUrl?: Url;
   packageUrl?: Url;
