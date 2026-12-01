@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Skills",
   description:
-    "Technical skills of Penukonda Madhav across languages, AI/ML, agentic AI, backend systems, cloud infrastructure and embedded automotive engineering.",
+    "Technical skills of Penukonda Madhav across languages, AI/ML, agentic AI, backend systems, cloud infrastructure, data analytics and robotics.",
   alternates: { canonical: "/skills" },
 };
 
@@ -22,14 +22,14 @@ export default function SkillsPage() {
           id="04"
           eyebrow="Skills"
           title="A technical toolkit, grouped by how it’s used."
-          description="No percentage bars. Highlighted items appear in professional work on my resume; the rest are tools I’ve used in projects and coursework."
+          description="No percentage bars. Highlighted items are core strengths used repeatedly across projects or in professional work; the rest are tools I’ve used hands-on."
         />
         <div className="mb-10 flex flex-wrap items-center gap-5 font-mono text-[11px] uppercase tracking-[0.18em] text-fg-subtle">
           <span className="inline-flex items-center gap-2">
-            <span aria-hidden className="h-2.5 w-2.5 rounded-sm border border-accent/60 bg-accent-dim" /> Used professionally
+            <span aria-hidden className="h-2.5 w-2.5 rounded-sm border border-accent/60 bg-accent-dim" /> Core strength
           </span>
           <span className="inline-flex items-center gap-2">
-            <span aria-hidden className="h-2.5 w-2.5 rounded-sm border border-line-strong" /> Working knowledge
+            <span aria-hidden className="h-2.5 w-2.5 rounded-sm border border-line-strong" /> Hands-on experience
           </span>
         </div>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -51,7 +51,7 @@ export default function SkillsPage() {
                     >
                       {s.icon && <TechIcon name={s.icon} className={core ? "text-accent" : "text-fg-subtle"} />}
                       {s.name}
-                      <span className="sr-only">{core ? "(used professionally)" : "(working knowledge)"}</span>
+                      <span className="sr-only">{core ? "(core strength)" : "(hands-on experience)"}</span>
                     </li>
                   );
                 })}

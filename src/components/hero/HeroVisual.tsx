@@ -4,9 +4,9 @@
  */
 export function HeroVisual() {
   const nodes = [
-    { x: 200, y: 62, label: "PLATFORM" },
-    { x: 330, y: 272, label: "AI · AGENTS" },
-    { x: 70, y: 272, label: "EMBEDDED" },
+    { x: 200, y: 62, label: "APPLIED AI" },
+    { x: 330, y: 272, label: "AGENTS · LLM" },
+    { x: 70, y: 272, label: "CLOUD" },
   ];
   return (
     <div className="hud-corners relative aspect-square w-full max-w-[440px] rounded-2xl border border-line bg-bg-elev/60">
@@ -14,7 +14,7 @@ export function HeroVisual() {
       <div aria-hidden className="absolute inset-x-6 top-6 h-12 overflow-hidden">
         <div className="h-px w-full bg-gradient-to-r from-transparent via-accent to-transparent opacity-60 animate-scan" />
       </div>
-      <svg viewBox="0 0 400 400" className="relative h-full w-full" role="img" aria-label="Abstract diagram connecting platform engineering, AI and agentic systems, and embedded systems around a central core.">
+      <svg viewBox="0 0 400 400" className="relative h-full w-full" role="img" aria-label="Abstract diagram connecting applied AI, agentic LLM systems and cloud platforms around a central core.">
         <defs>
           <radialGradient id="core" cx="50%" cy="50%" r="50%">
             <stop offset="0" stopColor="#43d9c8" stopOpacity="0.9" />

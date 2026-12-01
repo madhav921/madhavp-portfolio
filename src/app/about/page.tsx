@@ -11,7 +11,7 @@ import type { Interest } from "@/types";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "About Penukonda Madhav — IIT Kanpur graduate and Software Engineer at Jaguar Land Rover connecting research, applied AI and platform engineering.",
+    "About Penukonda Madhav — IIT Kanpur graduate and Software Engineer at Jaguar Land Rover connecting research, applied AI and production software.",
   alternates: { canonical: "/about" },
 };
 
@@ -61,8 +61,8 @@ export default function AboutPage() {
               as="h1"
               id="01"
               eyebrow="About"
-              title="An engineer who likes the whole stack — from firmware to agents."
-              description={`I’m ${profile.name}. ${profile.currentRole.title} at ${profile.currentRole.company} since ${profile.currentRole.since}, and an IIT Kanpur graduate. I build systems where software engineering, embedded platforms and applied AI meet.`}
+              title="An engineer who takes AI from model to production system."
+              description={`I’m ${profile.name}. ${profile.currentRole.title} at ${profile.currentRole.company} since ${profile.currentRole.since}, and an IIT Kanpur graduate. I build applied AI and LLM systems, and the backend and cloud software that runs them.`}
             />
             <dl className="grid gap-4 sm:grid-cols-2">
               <div className="card p-5">

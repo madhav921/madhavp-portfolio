@@ -15,14 +15,14 @@ export const profile: Profile = {
   name: "Penukonda Madhav",
   shortName: "Madhav",
   tagline: "Building intelligent systems. Engineering what comes next.",
-  positioning: "Software Engineer | AI & Agentic Systems | Embedded & Platform Engineering",
-  heroLabel: "Software Engineer / AI Systems / Platform Engineering",
+  positioning: "Software Engineer | Applied AI & Agentic Systems | Backend & Cloud",
+  heroLabel: "Software Engineer / Applied AI / Agentic Systems",
   intro:
-    "I’m Madhav, a Software Engineer at Jaguar Land Rover and an IIT Kanpur graduate. I work across software platforms, embedded systems and applied AI — building intelligent, reliable systems that connect engineering with real-world applications.",
+    "I’m Madhav, a Software Engineer at Jaguar Land Rover and an IIT Kanpur graduate. I build applied AI systems — computer vision, LLM agents and forecasting — and the backend and cloud platforms that run them in production.",
   identityTags: [
-    "Software & Platform Engineering",
-    "AI & Agentic Systems",
-    "Embedded & Automotive Systems",
+    "Applied AI & Computer Vision",
+    "Agentic AI & LLM Systems",
+    "Backend & Cloud Platforms",
   ],
   location: "Bengaluru, India",
   openToOpportunities: false,
@@ -37,7 +37,7 @@ export const profile: Profile = {
     years: "2020 – 2024",
     graduation: "2024",
   },
-  primaryDomains: ["AI / ML", "Software platforms", "Embedded systems", "Networking"],
+  primaryDomains: ["Applied AI / ML", "Agentic & LLM systems", "Backend & cloud", "Computer vision"],
   socials: {
     github: "https://github.com/madhav921",
     linkedin: "https://www.linkedin.com/in/madhav-penukonda-7b60b61bb/",
@@ -97,7 +97,7 @@ export const profile: Profile = {
     },
     {
       title: "Keep learning and experimenting",
-      body: "From fluid dynamics to vehicle networks to agents — new domains are the fun part.",
+      body: "From fluid dynamics to vision models to agents — new domains are the fun part.",
     },
   ],
 };

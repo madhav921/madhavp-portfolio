@@ -18,7 +18,7 @@ export function ContactCta() {
               Have an interesting engineering challenge?
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-fg-muted">
-              Applied AI, agentic systems, platform or embedded work — I’m happy to talk.
+              Applied AI, agentic systems or the platforms behind them — I’m happy to talk.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <ButtonLink href="/contact" variant="primary">

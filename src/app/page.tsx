@@ -1,11 +1,8 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Bot,
-  Boxes,
   Cpu,
   Dumbbell,
-  Eye,
   Mountain,
   Swords,
   Video,
@@ -34,6 +31,7 @@ import { CompanyMark } from "@/components/experience/CompanyMark";
 import { Medal, medalLabel } from "@/components/achievements/Medal";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { ContactCta } from "@/components/contact/ContactCta";
+import { SkillMap } from "@/components/skills/SkillMap";
 import type { Interest } from "@/types";
 
 const interestIcon: Record<Interest["icon"], React.ReactNode> = {
@@ -43,33 +41,6 @@ const interestIcon: Record<Interest["icon"], React.ReactNode> = {
   boxing: <Swords className="h-5 w-5" aria-hidden />,
   video: <Video className="h-5 w-5" aria-hidden />,
 };
-
-const capabilities = [
-  {
-    icon: <Boxes className="h-5 w-5" aria-hidden />,
-    title: "Software & Platform Engineering",
-    body: "RTOS scheduling and memory layout on Cortex-M/R MCUs, automotive Ethernet bring-up, CI/CD diagnostics and cloud services deployed with Terraform and Docker.",
-    tech: ["C/C++", "FreeRTOS", "gPTP / AVTP", "Terraform", "Docker", "NestJS"],
-    href: "/experience",
-    cta: "See platform work",
-  },
-  {
-    icon: <Bot className="h-5 w-5" aria-hidden />,
-    title: "Applied AI & Agentic Systems",
-    body: "Multi-agent incident triage over MCP tools, RAG copilots, VLM-driven digital twins and edge-deployed multimodal pipelines.",
-    tech: ["MCP", "LLM orchestration", "RAG", "Qwen-VL", "Bedrock", "ONNX"],
-    href: "/projects/incident-triage",
-    cta: "See agentic projects",
-  },
-  {
-    icon: <Eye className="h-5 w-5" aria-hidden />,
-    title: "Computer Vision, ML & Research",
-    body: "Biometric identification, 3D point-cloud perception, thermal-imaging diagnostics, EEG time-series ML and published soft-matter research.",
-    tech: ["YOLOv8", "CLIP", "PointNet", "OpenCV", "XGBoost", "PyTorch"],
-    href: "/projects",
-    cta: "See ML projects",
-  },
-];
 
 export default function HomePage() {
   const links = getLinks();
@@ -174,35 +145,16 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* C — WHAT I WORK ON */}
-      <Section labelledBy="capabilities-title">
+      {/* C — SKILL MAP */}
+      <Section labelledBy="skillmap-title">
         <SectionHeading
           id="01"
-          eyebrow="Capabilities"
-          title={<span id="capabilities-title">What I work on</span>}
-          description="Three areas that overlap in most of what I build — from firmware timing budgets to agent tool design."
+          eyebrow="Skill map"
+          title={<span id="skillmap-title">What I work on</span>}
+          description="Built from the work itself: each area shows the projects and roles where it was actually used — no self-rated percentages."
+          action={<TextLink href="/skills">Full toolkit</TextLink>}
         />
-        <Stagger className="grid gap-5 md:grid-cols-3">
-          {capabilities.map((c) => (
-            <StaggerItem key={c.title} className="card card-hover group relative flex flex-col p-6">
-              <span className="grid h-11 w-11 place-items-center rounded-lg border border-accent/30 bg-accent-dim text-accent">
-                {c.icon}
-              </span>
-              <h3 className="mt-5 text-lg font-semibold text-fg">{c.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-fg-muted">{c.body}</p>
-              <ul className="mt-5 flex flex-wrap gap-1.5">
-                {c.tech.map((t) => (
-                  <li key={t}>
-                    <Tag>{t}</Tag>
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-auto pt-6">
-                <TextLink href={c.href}>{c.cta}</TextLink>
-              </div>
-            </StaggerItem>
-          ))}
-        </Stagger>
+        <SkillMap />
       </Section>
 
       {/* D — FEATURED PROJECTS */}

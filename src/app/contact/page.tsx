@@ -26,7 +26,7 @@ export default function ContactPage() {
             id="07"
             eyebrow="Contact"
             title="Have an interesting engineering challenge?"
-            description="Whether it’s applied AI, agentic systems, platform software or embedded work — reach out through any of the channels here."
+            description="Whether it’s applied AI, agentic systems, or the backend and cloud platforms behind them — reach out through any of the channels here."
           />
           <div className="card inline-flex items-center gap-3 px-4 py-3 font-mono text-xs text-fg-muted">
             <StatusDot />

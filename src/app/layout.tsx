@@ -13,7 +13,7 @@ import { MotionProvider } from "@/components/animations/MotionProvider";
 import { JsonLd } from "@/components/layout/JsonLd";
 
 const description =
-  "Penukonda Madhav — Software Engineer (SDE-2) at Jaguar Land Rover and IIT Kanpur graduate, working across applied AI, agentic systems, embedded and platform engineering.";
+  "Penukonda Madhav — Software Engineer (SDE-2) at Jaguar Land Rover and IIT Kanpur graduate, building applied AI, agentic LLM systems and the backend and cloud platforms behind them.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,7 +34,8 @@ export const metadata: Metadata = {
     "AI engineer",
     "Agentic AI",
     "MCP",
-    "Embedded systems",
+    "Backend engineering",
+    "Machine learning",
     "Computer vision",
     "Portfolio",
   ],
@@ -81,7 +82,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             worksFor: { "@type": "Organization", name: profile.currentRole.company, url: experience[0].companyWebsite },
             alumniOf: { "@type": "CollegeOrUniversity", name: profile.education.institution, url: "https://www.iitk.ac.in/" },
             address: { "@type": "PostalAddress", addressLocality: "Bengaluru", addressCountry: "IN" },
-            knowsAbout: ["Software engineering", "Applied AI", "Agentic AI", "Computer vision", "Embedded systems", "Automotive Ethernet"],
+            knowsAbout: ["Applied AI", "Computer vision", "Agentic AI", "LLM systems", "Backend engineering", "Cloud (AWS)", "Time-series forecasting"],
             ...(sameAs.length ? { sameAs } : {}),
           }}
         />
