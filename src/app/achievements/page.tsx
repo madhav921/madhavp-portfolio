@@ -50,9 +50,9 @@ export default function AchievementsPage() {
               <h2 className="mt-1 text-lg font-semibold leading-snug text-fg">{a.title}</h2>
               <p className="mt-1 text-sm text-fg-muted">{a.event}</p>
               {a.description && <p className="mt-3 text-sm text-fg-subtle">{a.description}</p>}
-              {a.tier === "gold" && (
+              {a.projectSlug && (
                 <div className="mt-4">
-                  <TextLink href="/projects/smart-3d-vision">Related project</TextLink>
+                  <TextLink href={`/projects/${a.projectSlug}`}>View case study</TextLink>
                 </div>
               )}
             </Reveal>
@@ -83,9 +83,9 @@ export default function AchievementsPage() {
       </Section>
 
       <Section className="border-t border-line" labelledBy="leadership-title">
-        <SectionHeading id="05.2" eyebrow="Leadership" title={<span id="leadership-title">Leading Team Humanoid</span>} />
+        <SectionHeading id="05.2" eyebrow="Leadership" title={<span id="leadership-title">Leadership & mentoring</span>} />
         {leadership.map((l) => (
-          <Reveal key={l.organization} className="card grid gap-8 p-6 sm:p-8 lg:grid-cols-[auto_1fr]">
+          <Reveal key={l.organization} className="card mb-5 grid gap-8 p-6 sm:p-8 lg:grid-cols-[auto_1fr]">
             <div className="flex items-start gap-4 lg:flex-col">
               <CompanyMark name="IIT Kanpur" shortName="IITK" size="lg" highlight />
               <div>

@@ -32,7 +32,7 @@ const chapters = [
   {
     tag: "Vision & research",
     title: "Making cameras measure things",
-    body: "Computer vision became the thread: RGB-D perception and gesture recognition on a humanoid, LiDAR point clouds for a robotic EV-charging arm, and an OpenCV pipeline that turned microscopy video into particle trajectories for a Physics of Fluids paper.",
+    body: "Computer vision became the thread: RGB-D perception and gesture recognition on a humanoid, port detection and pose estimation for a Gold-winning robotic EV-charging arm, LiDAR point clouds with PointNet, and an OpenCV pipeline that turned microscopy video into particle trajectories for a Physics of Fluids paper.",
   },
   {
     tag: "Applied ML",

@@ -329,41 +329,181 @@ export const projects: Project[] = [
     installNote: "Requires Python 3.11+. Optional extras: stmtforge[gmail], stmtforge[ocr], stmtforge[all].",
   },
   {
-    slug: "smart-3d-vision",
+    slug: "revac",
     order: 4,
     featured: true,
-    title: "Smart 3D Vision & EV Charging",
-    subtitle: "LiDAR perception and a 6-DOF charging robot",
+    title: "REVAC",
+    subtitle: "Robotic Electric Vehicle Autonomous Charger · Inter IIT Gold",
     summary:
-      "3D perception from LiDAR depth maps and 2.5D point clouds — segmentation, dimension estimation and PointNet classification — plus a 6-DOF robotic arm for autonomous EV charging.",
-    categories: ["Computer Vision", "Embedded / Robotics", "AI / ML"],
+      "A 6-DOF robotic arm that finds an EV's charging port with computer vision, estimates its depth and orientation, and plugs in autonomously — Gold at the Jaguar Land Rover challenge, Inter IIT Tech Meet 11.0.",
+    categories: ["Embedded / Robotics", "Computer Vision", "AI / ML"],
+    context: "Inter IIT Tech Meet 11.0 · Gold Medal · Team IIT Kanpur",
+    coverImage: "/images/projects/revac/cover.webp",
+    coverAlt: "CAD render of the REVAC 6-DOF robotic charging arm on its pedestal.",
+    gallery: [
+      {
+        src: "/images/projects/revac/link-geometry.webp",
+        alt: "CAD render of the arm beside its workspace bounding box and a link-length diagram with segment masses.",
+        caption: "Link geometry sized to cover the parking bounding box with the shortest links.",
+        illustrative: false,
+      },
+      {
+        src: "/images/projects/revac/actuator.webp",
+        alt: "Slide showing the cycloidal drive, a NEMA-34 stepper motor and a rotary encoder.",
+        caption: "Actuator design: stepper/servo motors with cycloidal drives and rotary encoders.",
+        illustrative: false,
+      },
+      {
+        src: "/images/projects/revac/electronics.webp",
+        alt: "Wiring diagram: power supply, Raspberry Pi 4 with cameras, Arduino Mega and stepper drivers.",
+        caption: "Electronics: Raspberry Pi 4 for vision, Arduino Mega driving the joints.",
+        illustrative: false,
+      },
+      {
+        src: "/images/projects/revac/port-door-flow.webp",
+        alt: "Flow diagram from RFID read to station server, JLR database, JLR app and charger activation.",
+        caption: "Autonomous port-door flow: RFID → station server → JLR database → app → charger.",
+        illustrative: false,
+      },
+      {
+        src: "/images/projects/revac/trajectory.webp",
+        alt: "MATLAB 3D plot of the arm's initial and final positions with quintic and trapezoidal trajectory segments.",
+        caption: "Trajectory generation: quintic polynomial approach, linear insertion.",
+        illustrative: false,
+      },
+    ],
+    technologies: [
+      "YOLOv5",
+      "CNN pose estimation",
+      "Stereo triangulation",
+      "Inverse kinematics",
+      "MATLAB / Simulink",
+      "Gazebo",
+      "Raspberry Pi 4",
+      "Arduino Mega",
+      "Fusion 360",
+    ],
+    metrics: [
+      { value: "92%", label: "port detection (YOLOv5)" },
+      { value: "97%", label: "depth estimation accuracy" },
+      { value: "0.45°", label: "pose-estimation MSE" },
+      { value: "1.12 Wh", label: "energy per charge cycle" },
+    ],
+    highlights: [
+      "Custom YOLOv5 port detector — 92% accuracy, trained on 300+ images.",
+      "Depth from a pair of calibrated monocular cameras on the end-effector via triangulation — 97% accuracy.",
+      "CNN orientation estimator (500+ training images) with 0.45° mean squared error — chosen over geometric (71.4%) and point-cloud approaches.",
+      "Analytical inverse kinematics, port-lid collision avoidance and quintic-polynomial trajectories, validated in MATLAB/Simulink and Gazebo.",
+      "Topology-optimized aluminium endoskeleton (31% lighter), 1:40 cycloidal drives and a spring-recoil safety mechanism.",
+    ],
+    overview:
+      "REVAC is our team’s answer to Jaguar Land Rover’s robotic charging challenge at Inter IIT Tech Meet 11.0: design and simulate an arm that detects a car’s charging port, reaches it with inverse kinematics, plugs in, and returns home. The solution combined a custom vision stack, analytical motion planning and a compact, low-power mechanical design — and won Gold.",
+    problem:
+      "As cars become autonomous, the charging station has to be autonomous too: the arm must find a port on cars parked at slightly different positions and angles, open it, and insert the plug precisely without colliding with the port lid.",
+    whyItMatters:
+      "Hands-free charging removes the last manual step in an autonomous-vehicle journey — and it must be safe, cheap to run and robust to misaligned parking and real-world knocks.",
+    solution:
+      "A 6-DOF revolute arm with two monocular cameras at the end-effector. YOLOv5 finds the port’s (x, y), triangulation gives depth, and a CNN estimates orientation from a close-up image. Analytical inverse kinematics plus a linear final approach inserts the plug, while an RFID-triggered flow opens the port door and bills the user through the JLR app.",
+    architecture: {
+      caption: "Vehicle identification → vision → motion planning → actuation, with billing through the JLR app.",
+      stages: [
+        { label: "Identify", nodes: [{ label: "RFID / VIN", detail: "station server → JLR database" }] },
+        {
+          label: "Perceive",
+          nodes: [
+            { label: "YOLOv5", detail: "port (x, y) · 92%" },
+            { label: "Stereo triangulation", detail: "depth (z) · 97%" },
+            { label: "CNN", detail: "orientation · 0.45° MSE" },
+          ],
+        },
+        {
+          label: "Plan",
+          nodes: [
+            { label: "Inverse kinematics", detail: "analytical · DH parameters" },
+            { label: "Trajectory", detail: "quintic + linear insertion" },
+          ],
+        },
+        {
+          label: "Actuate",
+          nodes: [{ label: "6-DOF arm", detail: "steppers + cycloidal drives · encoders" }],
+        },
+      ],
+      supporting: [
+        { label: "JLR InControl app", detail: "charge time, notifications, billing" },
+        { label: "Recoil mechanism", detail: "accelerometer-triggered plug release" },
+      ],
+    },
+    implementation: [
+      "Port detection: custom-trained YOLOv5 (300+ training images, 30+ test images) — 92% accuracy.",
+      "Depth: disparity from a pair of calibrated monocular cameras with triangulation — 97% accuracy at test distance.",
+      "Orientation: three approaches compared — geometric (71.4%), point cloud from a depth camera (costly setup) and a CNN trained on 500+ images (0.45° MSE), which became the final approach.",
+      "Motion: Denavit–Hartenberg parameters, forward and analytical inverse kinematics, PID control, port-lid collision avoidance by discarding IK solutions that enter a control volume, quintic-polynomial trajectories with a < 0.1 m/s linear insertion.",
+      "Simulation in MATLAB/Simulink and Gazebo; electronics built around a Raspberry Pi 4 (vision) and an Arduino Mega with stepper drivers and rotary encoders.",
+    ],
+    decisions: [
+      {
+        title: "Articulated 6-DOF arm over Cartesian or parallel designs",
+        body: "Compared against lead-screw Cartesian and delta-style parallel robots; the articulated arm gave the largest workspace and payload in the most compact footprint.",
+      },
+      {
+        title: "Cameras on the end-effector, not a depth sensor",
+        body: "Two monocular cameras with triangulation avoided an expensive depth-camera setup while reaching 97% depth accuracy.",
+      },
+      {
+        title: "Cycloidal drives for self-locking",
+        body: "A 1:40 cycloidal reduction holds the arm in position through gearbox friction without drawing power — part of a 1.12 Wh-per-cycle budget.",
+      },
+      {
+        title: "Analytical IK",
+        body: "Closed-form inverse kinematics is computationally cheap and lets the planner enumerate and reject solutions that would hit the port lid.",
+      },
+    ],
+    challenges: [
+      "Cars can park misaligned (designed for up to 20° tilt), so the mount point had to keep the port visible from anywhere in the bounding box.",
+      "Stereo depth is only accurate beyond ~60 cm, which constrained where the arm can start its approach.",
+      "A geometric pose estimate needed six circles detected reliably and reached only 71.4% — driving the switch to a learned estimator.",
+      "The charging cable’s bend radius and twisting had to be managed outside the arm with bearing clips and slack between links.",
+    ],
+    results: [
+      "Gold Medal — Jaguar Land Rover Robotic Arm Charging Challenge, Inter IIT Tech Meet 11.0.",
+      "Vision stack: 92% port detection, 97% depth accuracy, 0.45° orientation MSE.",
+      "Mechanical design: 31% weight reduction from the internal truss, 0.45 mm maximum deformation under 200 Nm, 1.12 Wh per charging cycle.",
+    ],
+  },
+  {
+    slug: "smart-3d-vision",
+    order: 5,
+    featured: false,
+    title: "Smart 3D Vision",
+    subtitle: "LiDAR depth maps, point clouds and PointNet",
+    summary:
+      "3D perception from LiDAR depth maps and 2.5D point clouds — object segmentation, dimension estimation and PointNet classification.",
+    categories: ["Computer Vision", "AI / ML"],
     context: "Inter IIT Tech Meet",
     coverImage: "/images/projects/smart-3d-vision/cover.svg",
     coverAlt:
       "Illustration: a point cloud with segmented objects and bounding boxes beside a robotic arm reaching an EV charging port.",
     gallery: [],
-    technologies: ["Python", "LiDAR", "Point clouds", "PointNet", "Robotics"],
+    technologies: ["Python", "LiDAR", "Point clouds", "PointNet"],
     metrics: [
       { value: "90.8%", label: "PointNet 4-class accuracy" },
-      { value: "6-DOF", label: "robotic charging arm" },
-      { value: "Gold", label: "Inter IIT 11.0 (JLR challenge)" },
+      { value: "2.5D", label: "point clouds from depth maps" },
     ],
     highlights: [
       "Processed LiDAR depth maps and 2.5D point clouds.",
       "Object segmentation and dimensional estimation from depth data.",
       "Trained PointNet for four-class 3D object classification at 90.8% accuracy.",
-      "Developed a 6-DOF robotic arm for autonomous EV charging.",
     ],
     overview:
-      "Work from the Inter IIT Tech Meets combining 3D perception and robotics: depth data from a LiDAR sensor is converted to point clouds, objects are segmented and measured, and a PointNet model classifies them. The robotics track built a 6-DOF arm for autonomous EV charging — the Jaguar Land Rover Robotic Arm Charging Challenge at Inter IIT Tech Meet 11.0 won Gold.",
+      "3D perception work from the Inter IIT Tech Meets: depth data from a LiDAR sensor is converted to point clouds, objects are segmented and measured, and a PointNet model classifies them. The companion robotics work — the REVAC charging arm — has its own case study.",
     problem:
       "Machines that handle physical objects need to know what an object is, where it is and how big it is — from raw depth data rather than clean images.",
     whyItMatters:
-      "Reliable 3D perception is the foundation for automation tasks like measuring items or guiding a robot arm to a charging port.",
+      "Reliable 3D perception is the foundation for automation tasks like measuring items or guiding a robot to a target.",
     solution:
-      "A depth-to-point-cloud pipeline with segmentation and dimension estimation, a PointNet classifier for object type, and a 6-DOF manipulator for the charging task.",
+      "A depth-to-point-cloud pipeline with segmentation and dimension estimation, and a PointNet classifier for object type.",
     architecture: {
-      caption: "From depth sensing to 3D understanding to physical action.",
+      caption: "From depth sensing to 3D understanding.",
       stages: [
         { label: "Sensing", nodes: [{ label: "LiDAR depth maps" }] },
         { label: "Geometry", nodes: [{ label: "2.5D point cloud" }] },
@@ -376,26 +516,21 @@ export const projects: Project[] = [
         },
         { label: "Classification", nodes: [{ label: "PointNet", detail: "4 classes · 90.8%" }] },
       ],
-      supporting: [{ label: "6-DOF robotic arm", detail: "autonomous EV charging" }],
     },
     implementation: {
-      placeholder:
-        "Add implementation details (sensor, segmentation method, arm control approach) and team context.",
+      placeholder: "Add implementation details (sensor, segmentation method) and which Inter IIT problem statement this was.",
     },
     decisions: {
       placeholder: "Add 2–3 engineering decisions (e.g. why PointNet, how dimensions were estimated).",
     },
     challenges: {
-      placeholder: "Add concrete challenges (noise in depth data, alignment with the charging port, etc.).",
+      placeholder: "Add concrete challenges (noise in depth data, occlusion, etc.).",
     },
-    results: [
-      "90.8% accuracy for four-class 3D object classification with PointNet.",
-      "Gold Medal — Jaguar Land Rover Robotic Arm Charging Challenge, Inter IIT Tech Meet 11.0.",
-    ],
+    results: ["90.8% accuracy for four-class 3D object classification with PointNet."],
   },
   {
     slug: "edge-ai-clinical",
-    order: 5,
+    order: 6,
     featured: true,
     title: "Edge-AI Clinical Vision",
     subtitle: "Thermal-imaging diagnostics on the edge",
@@ -458,7 +593,7 @@ export const projects: Project[] = [
   },
   {
     slug: "active-colloid-tracking",
-    order: 6,
+    order: 8,
     featured: false,
     title: "Active Colloid Tracking",
     subtitle: "Computer vision for soft-matter research",
@@ -511,6 +646,94 @@ export const projects: Project[] = [
       "Peer-reviewed publication: “Clustering dynamics of SiO₂–Pt active Janus colloids”, Physics of Fluids (AIP).",
     ],
     paperUrl: "https://doi.org/10.1063/5.0321353",
+  },
+  {
+    slug: "brahma",
+    order: 7,
+    featured: false,
+    title: "BRAHMA",
+    subtitle: "Biometric Rapid Automatic Health Monitoring Assistant · Inter IIT Silver",
+    summary:
+      "A low-cost wearable that continuously streams patient vitals — SpO₂, BP, pulse, ECG, respiration, temperature — to a server and app, scoring risk and alerting doctors when a general-ward patient deteriorates.",
+    categories: ["Embedded / Robotics", "Software Engineering"],
+    context: "Inter IIT Tech Meet 10.0 · Silver Medal · Silicon Labs Social Entrepreneurship Challenge",
+    coverImage: "/images/projects/brahma/cover.webp",
+    coverAlt: "Slide showing BRAHMA's wrist unit and its sensor wiring on a patient's chest and finger.",
+    gallery: [
+      {
+        src: "/images/projects/brahma/data-flow.webp",
+        alt: "Diagram: patient vitals sent to a server, readings sent to a mobile app, doctor views data.",
+        caption: "Data flow: device → server → app → doctor, with alerts when the risk score rises.",
+        illustrative: false,
+      },
+      {
+        src: "/images/projects/brahma/respiratory.webp",
+        alt: "Slide showing a flex sensor on the chest used to measure respiratory rate.",
+        caption: "Respiratory rate from a flex sensor on the chest.",
+        illustrative: false,
+      },
+    ],
+    technologies: ["ESP32", "Arduino Nano", "MAX30102 / MAX32664D", "AD8232 ECG", "Flex sensor", "Mobile app"],
+    metrics: [
+      { value: "6", label: "vitals monitored continuously" },
+      { value: "₹2,875", label: "prototype cost" },
+      { value: "Silver", label: "Inter IIT Tech Meet 10.0" },
+    ],
+    highlights: [
+      "Wearable reading SpO₂, BP and pulse (MAX32664D + MAX30102), ECG (AD8232), respiratory rate (chest flex sensor) and temperature.",
+      "Arduino Nano + ESP32 Wi-Fi streaming vitals to a server and a mobile app for medical staff.",
+      "Early-warning risk score across SpO₂, BP, HR, respiration and temperature — Normal / At risk / Alert — with automatic doctor alerts.",
+      "Fail-safes: LiPo backup, local buffering during network loss, and flagging of sensor malfunctions.",
+      "Designed for end-to-end encrypted health data, with a full business plan and cost model.",
+    ],
+    overview:
+      "BRAHMA was our team’s entry to the Silicon Labs Social Entrepreneurship Challenge at Inter IIT Tech Meet 10.0, where it won Silver. It targets India’s general wards, where too few nurses means a patient’s deterioration can go unnoticed until it becomes an emergency.",
+    problem:
+      "General-ward patients are checked intermittently, so early signs of deterioration are often missed and patients reach the ICU in critical condition.",
+    whyItMatters:
+      "Continuous monitoring catches deterioration early and reduces nurses’ workload — but it has to be cheap and portable enough for general wards and home care.",
+    solution:
+      "A wrist-worn unit with finger, chest and ECG sensors that streams vitals over Wi-Fi to a server, computes a risk score and pushes readings and alerts to a mobile app for medical staff.",
+    architecture: {
+      caption: "Sensors → wearable → server → app, with risk scoring and alerts.",
+      stages: [
+        {
+          label: "Sense",
+          nodes: [
+            { label: "MAX32664D + MAX30102", detail: "SpO₂ · BP · pulse" },
+            { label: "AD8232 + flex sensor", detail: "ECG · respiration" },
+          ],
+        },
+        { label: "Device", nodes: [{ label: "Arduino Nano + ESP32", detail: "Wi-Fi · LiPo backup · local buffer" }] },
+        { label: "Server", nodes: [{ label: "Risk scoring", detail: "Normal / At risk / Alert" }] },
+        { label: "Act", nodes: [{ label: "Mobile app", detail: "live vitals · doctor alerts" }] },
+      ],
+      supporting: [{ label: "Security design", detail: "end-to-end encryption of health data" }],
+    },
+    implementation: [
+      "Sensor suite: MAX32664D + MAX30102 on the finger (SpO₂, BP, pulse), AD8232 with three ECG electrodes, a flex sensor on the chest for respiratory rate and a temperature sensor.",
+      "Arduino Nano for acquisition and ESP32 for Wi-Fi, powered by a LiPo battery in a wrist case.",
+      "Risk score from per-vital bands (SpO₂, BP, HR, RR, temperature): total 0–3 Normal, 4 At risk, above 4 Alert.",
+      "Network loss: readings are stored locally and uploaded when connectivity returns; low-battery and sensor-malfunction warnings go to the app.",
+    ],
+    decisions: [
+      {
+        title: "Off-the-shelf sensors",
+        body: "Commodity modules kept the prototype at ₹2,875, so the device can be priced for general wards rather than ICUs.",
+      },
+      {
+        title: "Score, don’t just stream",
+        body: "Turning raw vitals into a single early-warning score lets one nurse watch many patients and get alerted only when it matters.",
+      },
+    ],
+    challenges: [
+      "Keeping data flowing through power cuts and network drops without losing readings.",
+      "Distinguishing real deterioration from sensor faults so alerts stay trustworthy.",
+    ],
+    results: [
+      "Silver Medal — Silicon Labs Social Entrepreneurship Challenge, Inter IIT Tech Meet 10.0.",
+      "Working prototype monitoring six vitals, with a mobile app, risk scoring and a business plan.",
+    ],
   },
 ];
 

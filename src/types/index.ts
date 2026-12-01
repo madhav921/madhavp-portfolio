@@ -164,10 +164,14 @@ export interface Award {
   event: string;
   title: string;
   description?: string;
+  /** Case study for this award, if any. */
+  projectSlug?: string;
 }
 
 export interface Leadership {
   role: string;
+  /** Optional link to a related case study. */
+  projectSlug?: string;
   organization: string;
   years: string;
   points: string[];
