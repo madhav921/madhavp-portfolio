@@ -123,6 +123,40 @@ export const experience: Experience[] = [
       { label: "Epilepsy prediction notebooks (GitHub, public EEG datasets)", href: "https://github.com/madhav921/epilepsy_prediction" },
     ],
   },
+  {
+    slug: "frinks-ai",
+    company: "Frinks Digital Technologies (FrinksAI)",
+    shortName: "FAI",
+    companyWebsite: "https://frinks.ai/",
+    designation: "Computer Vision Research Intern",
+    startDate: "2022-12",
+    endDate: "2023-04",
+    type: "Internship",
+    summary:
+      "Industrial computer vision with the co-founders — detection, segmentation and precise dimensioning, plus the annotation pipelines that feed them.",
+    achievementGroups: [
+      {
+        title: "Detection & segmentation",
+        items: [
+          "Worked directly with the co-founders, evaluating YOLOv5 and YOLOv8 across several inspection tasks.",
+          "Used YOLO for anomaly detection and instance segmentation, reaching 97% accuracy.",
+          "Worked with multi-head deep learning models for several classification tasks at once.",
+          "Reached 0–1 pixel dimensioning accuracy using classical image processing.",
+        ],
+      },
+      {
+        title: "Data pipelines",
+        items: [
+          "Built an annotation pipeline converting binary masks into COCO and YOLO formats.",
+          "Implemented and tuned end-to-end annotation and augmentation pipelines with Roboflow.",
+        ],
+      },
+    ],
+    technologies: ["Python", "YOLOv5", "YOLOv8", "OpenCV", "PyTorch", "Roboflow", "COCO"],
+    links: [
+      { label: "FrinksAI internship repo (GitHub)", href: "https://github.com/madhav921/FrinksAI_CV_Intern" },
+    ],
+  },
 ];
 
 export function formatMonth(ym?: string): string {

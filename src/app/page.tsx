@@ -166,7 +166,7 @@ export default function HomePage() {
       <div className="border-t border-line">
         <HorizontalScroll
           label="Featured projects"
-          count={featuredProjects.length}
+          titles={featuredProjects.map((p) => p.title)}
           header={
             <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
               <div>

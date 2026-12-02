@@ -10,6 +10,8 @@ export interface SkillArea {
   title: string;
   summary: string;
   tier: "primary" | "supporting";
+  /** lucide icon key, resolved in the client component */
+  icon: "vision" | "cloud" | "agent" | "chart" | "robot";
   /** Project slugs from projects.ts */
   projects: string[];
   /** Experience slugs from experience.ts */
@@ -20,16 +22,18 @@ export interface SkillArea {
 export const skillMap: SkillArea[] = [
   {
     id: "applied-ai",
+    icon: "vision",
     title: "Applied AI & Computer Vision",
     summary:
       "Detection, embeddings, 3D perception and classical ML — taken from training through to edge and browser deployment.",
     tier: "primary",
     projects: ["pashu-aadhaar", "revac", "humanoid-vision", "edge-ai-clinical", "active-colloid-tracking"],
-    roles: ["jaguar-land-rover", "dr-reddys"],
-    tools: ["PyTorch", "YOLOv5/v8", "OpenCV", "CLIP embeddings", "ONNX", "scikit-learn", "XGBoost"],
+    roles: ["jaguar-land-rover", "frinks-ai", "dr-reddys"],
+    tools: ["PyTorch", "YOLOv5/v8", "OpenCV", "CLIP embeddings", "ONNX", "Roboflow", "scikit-learn", "XGBoost"],
   },
   {
     id: "backend-cloud",
+    icon: "cloud",
     title: "Backend, Cloud & Data Platforms",
     summary:
       "Serverless and containerised services, APIs, vector search and data pipelines that put models into production.",
@@ -40,6 +44,7 @@ export const skillMap: SkillArea[] = [
   },
   {
     id: "agentic",
+    icon: "agent",
     title: "Agentic AI & LLM Systems",
     summary:
       "Multi-agent workflows with tool use, RAG copilots, local LLMs and VLM-driven diagnostics.",
@@ -50,6 +55,7 @@ export const skillMap: SkillArea[] = [
   },
   {
     id: "forecasting",
+    icon: "chart",
     title: "Forecasting & Decision Analytics",
     summary:
       "Time-series forecasting, Monte Carlo risk and explainable, interactive analytics for decision-makers.",
@@ -60,6 +66,7 @@ export const skillMap: SkillArea[] = [
   },
   {
     id: "robotics-automotive",
+    icon: "robot",
     title: "Robotics & Automotive Systems",
     summary:
       "Hands-on work on robots, sensors and vehicle software — the systems context behind the AI work.",
