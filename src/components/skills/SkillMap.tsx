@@ -25,7 +25,7 @@ export function SkillMap() {
             key={area.id}
             as="article"
             className={cn(
-              "card grid gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)]",
+              "card card-hover grid gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1.4fr)]",
               supporting && "border-dashed bg-transparent",
             )}
           >
@@ -39,7 +39,7 @@ export function SkillMap() {
               <div className="mt-4" aria-hidden>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-white/[0.04]">
                   <div
-                    className={cn("h-full rounded-full", supporting ? "bg-fg-subtle/60" : "bg-accent")}
+                    className={cn("skill-bar h-full rounded-full", supporting ? "bg-fg-subtle/60" : "bg-accent")}
                     style={{ width: `${Math.round((total / max) * 100)}%` }}
                   />
                 </div>

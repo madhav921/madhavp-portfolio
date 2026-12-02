@@ -11,6 +11,7 @@ import { ScrollProgress } from "@/components/navigation/ScrollProgress";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { MotionProvider } from "@/components/animations/MotionProvider";
 import { JsonLd } from "@/components/layout/JsonLd";
+import { PointerFX } from "@/components/animations/PointerFX";
 
 const description =
   "Penukonda Madhav — Software Engineer (SDE-2) at Jaguar Land Rover and IIT Kanpur graduate, building applied AI, agentic LLM systems and the backend and cloud platforms behind them.";
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         />
         <MotionProvider>
           <ScrollProgress />
+          <PointerFX />
           <SiteHeader brand={profile.brand} items={navItems} resumeHref={links.resume} resumePendingMessage={profile.resumePendingMessage} />
           <CommandPalette
             resumeHref={links.resume}

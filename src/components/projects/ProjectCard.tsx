@@ -18,7 +18,7 @@ export function ProjectCard({
 }: {
   project: Project;
   priority?: boolean;
-  variant?: "default" | "wide";
+  variant?: "default" | "wide" | "compact";
   headingLevel?: "h2" | "h3";
 }) {
   const H = headingLevel;
@@ -31,12 +31,13 @@ export function ProjectCard({
 
   return (
     <article
+      data-tilt="3"
       className={cn(
         "card card-hover group relative flex h-full flex-col overflow-hidden",
         variant === "wide" && "md:grid md:grid-cols-[1.15fr_1fr]",
       )}
     >
-      <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-bg md:border-b-0">
+      <div className="pc-cover relative aspect-[16/9] overflow-hidden border-b border-line bg-bg md:border-b-0">
         <Image
           src={project.coverImage}
           alt={project.coverAlt}
@@ -65,7 +66,7 @@ export function ProjectCard({
           </Link>
         </H>
         <p className="mt-1 text-sm text-fg-subtle">{project.subtitle}</p>
-        <p className="mt-3 text-sm leading-relaxed text-fg-muted">{project.summary}</p>
+        <p className={cn("pc-summary mt-3 text-sm leading-relaxed text-fg-muted", variant === "compact" && "line-clamp-3")}>{project.summary}</p>
 
         {project.metrics.length > 0 && (
           <dl className="mt-5 grid grid-cols-2 gap-3">
@@ -79,7 +80,7 @@ export function ProjectCard({
           </dl>
         )}
 
-        <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Technologies">
+        <ul className={cn("mt-5 flex flex-wrap gap-1.5", variant === "compact" && "hidden")} aria-label="Technologies">
           {project.technologies.slice(0, 5).map((t) => (
             <li key={t}>
               <Tag>{t}</Tag>

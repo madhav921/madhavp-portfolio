@@ -32,6 +32,8 @@ import { Medal, medalLabel } from "@/components/achievements/Medal";
 import { Reveal, Stagger, StaggerItem } from "@/components/animations/Reveal";
 import { ContactCta } from "@/components/contact/ContactCta";
 import { SkillMap } from "@/components/skills/SkillMap";
+import { TechMarquee } from "@/components/skills/TechMarquee";
+import { HorizontalItem, HorizontalScroll } from "@/components/animations/HorizontalScroll";
 import type { Interest } from "@/types";
 
 const interestIcon: Record<Interest["icon"], React.ReactNode> = {
@@ -155,30 +157,39 @@ export default function HomePage() {
           action={<TextLink href="/skills">Full toolkit</TextLink>}
         />
         <SkillMap />
-      </Section>
-
-      {/* D — FEATURED PROJECTS */}
-      <Section labelledBy="featured-title" className="border-t border-line">
-        <SectionHeading
-          id="02"
-          eyebrow="Selected work"
-          title={<span id="featured-title">Featured projects</span>}
-          description="Case studies with architecture, decisions and verified outcomes."
-          action={<TextLink href="/projects">All projects</TextLink>}
-        />
-        <div className="grid gap-6 md:grid-cols-2">
-          {featuredProjects.slice(0, 1).map((p) => (
-            <Reveal key={p.slug} className="md:col-span-2">
-              <ProjectCard project={p} variant="wide" priority />
-            </Reveal>
-          ))}
-          {featuredProjects.slice(1, 5).map((p, i) => (
-            <Reveal key={p.slug} delay={i * 0.05}>
-              <ProjectCard project={p} />
-            </Reveal>
-          ))}
+        <div className="mt-10">
+          <TechMarquee />
         </div>
       </Section>
+
+      {/* D — FEATURED PROJECTS (side-scrolling) */}
+      <div className="border-t border-line">
+        <HorizontalScroll
+          label="Featured projects"
+          count={featuredProjects.length}
+          header={
+            <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <Eyebrow id="02">Selected work</Eyebrow>
+                <h2 id="featured-title" className="mt-3 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
+                  Featured projects
+                </h2>
+                <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-fg-subtle">
+                  <span className="hidden lg:inline">Scroll</span>
+                  <span className="lg:hidden">Swipe</span> to explore →
+                </p>
+              </div>
+              <TextLink href="/projects">All projects</TextLink>
+            </div>
+          }
+        >
+          {featuredProjects.map((p, i) => (
+            <HorizontalItem key={p.slug}>
+              <ProjectCard project={p} priority={i < 2} variant="compact" />
+            </HorizontalItem>
+          ))}
+        </HorizontalScroll>
+      </div>
 
       {/* E — EXPERIENCE PREVIEW */}
       <Section labelledBy="experience-title" className="border-t border-line">
@@ -254,7 +265,7 @@ export default function HomePage() {
             </ul>
           </Reveal>
           {awards.map((a, i) => (
-            <Reveal key={a.title} delay={0.05 * i} className="card card-hover flex items-center gap-4 p-5">
+            <Reveal key={a.title} delay={0.05 * i} className="card card-hover medal-hover flex items-center gap-4 p-5">
               <Medal tier={a.tier} size={52} />
               <div>
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-fg-subtle">

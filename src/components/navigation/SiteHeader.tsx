@@ -91,7 +91,7 @@ export function SiteHeader({
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "relative rounded-md px-3 py-2 text-sm transition-colors",
-                    active ? "text-fg" : "text-fg-muted hover:text-fg",
+                    active ? "text-fg" : "nav-link text-fg-muted hover:text-fg",
                   )}
                 >
                   {item.label}

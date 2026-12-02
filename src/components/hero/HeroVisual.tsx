@@ -9,7 +9,7 @@ export function HeroVisual() {
     { x: 70, y: 272, label: "CLOUD" },
   ];
   return (
-    <div className="hud-corners relative aspect-square w-full max-w-[440px] rounded-2xl border border-line bg-bg-elev/60">
+    <div data-tilt="6" className="hud-corners relative aspect-square w-full max-w-[440px] rounded-2xl border border-line bg-bg-elev/60">
       <div aria-hidden className="bg-grid mask-radial absolute inset-0 rounded-2xl opacity-70" />
       <div aria-hidden className="absolute inset-x-6 top-6 h-12 overflow-hidden">
         <div className="h-px w-full bg-gradient-to-r from-transparent via-accent to-transparent opacity-60 animate-scan" />

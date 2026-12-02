@@ -81,7 +81,7 @@ export function Tag({ children, className }: { children: ReactNode; className?: 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-md border border-line bg-white/[0.02] px-2 py-1 font-mono text-[11px] leading-none text-fg-muted",
+        "tag-hover inline-flex items-center gap-1.5 rounded-md border border-line bg-white/[0.02] px-2 py-1 font-mono text-[11px] leading-none text-fg-muted",
         className,
       )}
     >
@@ -94,7 +94,7 @@ type Variant = "primary" | "secondary" | "ghost";
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-accent text-[#03201d] hover:bg-accent-strong shadow-[0_0_0_1px_rgba(67,217,200,0.4),0_10px_30px_-12px_rgba(67,217,200,0.6)]",
+    "btn-shine bg-accent text-[#03201d] hover:bg-accent-strong shadow-[0_0_0_1px_rgba(67,217,200,0.4),0_10px_30px_-12px_rgba(67,217,200,0.6)]",
   secondary: "border border-line-strong bg-white/[0.03] text-fg hover:border-accent/60 hover:bg-accent-dim",
   ghost: "text-fg-muted hover:text-fg",
 };

@@ -41,7 +41,7 @@ export default function AchievementsPage() {
 
         <div className="grid gap-5 md:grid-cols-3">
           {awards.map((a, i) => (
-            <Reveal key={a.title} delay={i * 0.06} className={cn("hud-corners card relative overflow-hidden p-6", ring[a.tier])}>
+            <Reveal key={a.title} delay={i * 0.06} className={cn("hud-corners card card-hover medal-hover relative overflow-hidden p-6", ring[a.tier])}>
               <div aria-hidden className={cn("pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full blur-3xl", a.tier === "gold" ? "bg-gold/15" : a.tier === "silver" ? "bg-silver/10" : "bg-bronze/15")} />
               <Medal tier={a.tier} size={72} />
               <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-fg-subtle">

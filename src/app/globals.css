@@ -113,21 +113,169 @@ body {
 .text-pretty { text-wrap: pretty; }
 
 /* Hairline card */
+/* Cards carry a cursor spotlight layer: --mx/--my are set by PointerFX on hover. */
 .card {
-  background: linear-gradient(180deg, var(--surface) 0%, var(--bg-elev) 100%);
+  background:
+    radial-gradient(420px circle at var(--mx, -999px) var(--my, -999px), rgba(67, 217, 200, 0.09), transparent 45%),
+    linear-gradient(180deg, var(--surface) 0%, var(--bg-elev) 100%);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+  transition: border-color 250ms ease, box-shadow 300ms ease;
+}
+
+.fx-on .card:hover {
+  border-color: rgba(67, 217, 200, 0.22);
 }
 
 .card-hover {
-  transition: border-color 200ms ease, transform 250ms ease, box-shadow 250ms ease;
+  transition: border-color 200ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 300ms ease;
 }
 
 .card-hover:hover {
-  border-color: rgba(67, 217, 200, 0.35);
-  transform: translateY(-2px);
-  box-shadow: 0 18px 40px -24px var(--accent-glow);
+  border-color: rgba(67, 217, 200, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 22px 44px -26px var(--accent-glow);
 }
+
+/* Subtle 3D tilt — --rx/--ry are set by PointerFX. */
+[data-tilt] {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 300ms ease;
+  will-change: transform;
+}
+[data-tilt].card-hover:hover {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px);
+}
+
+/* Page-wide ambient glow that follows the cursor (desktop only). */
+.fx-ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 600ms ease;
+  background: radial-gradient(640px circle at var(--cx, -1000px) var(--cy, -1000px), rgba(67, 217, 200, 0.07), transparent 60%);
+}
+.fx-on .fx-ambient { opacity: 1; }
+
+/* Nav: animated underline on hover */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: -1px;
+  height: 1px;
+  background: var(--line-strong);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nav-link:hover::after { transform: scaleX(1); }
+
+/* Primary button shine sweep */
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.btn-shine:hover::after { transition: transform 700ms ease; transform: translateX(120%); }
+
+/* Tags and pills */
+.tag-hover { transition: border-color 200ms ease, color 200ms ease, background-color 200ms ease; }
+.card:hover .tag-hover, .tag-hover:hover { border-color: rgba(220, 235, 240, 0.16); color: var(--fg); }
+
+/* Medals wobble on hover */
+.medal-hover svg { transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.medal-hover:hover svg { transform: rotate(-8deg) scale(1.06); }
+
+/* Skill map bars glow on hover */
+.skill-bar { transition: filter 300ms ease, transform 500ms cubic-bezier(0.22, 1, 0.36, 1); transform-origin: left; }
+.card:hover .skill-bar { filter: drop-shadow(0 0 6px var(--accent-glow)); }
+
+/* ---------- Tech marquee ---------- */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+.marquee-reverse { animation-direction: reverse; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-pill { transition: border-color 200ms ease, color 200ms ease, transform 200ms ease; }
+.marquee-pill:hover { border-color: rgba(67, 217, 200, 0.45); color: var(--fg); transform: translateY(-2px); }
+@keyframes marquee { to { transform: translateX(calc(-50% - 0.375rem)); } }
+
+/* ---------- Horizontal (side) scroll ---------- */
+.hscroll { position: relative; padding-block: 5rem; }
+.hscroll-viewport {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.hscroll-viewport::-webkit-scrollbar { display: none; }
+.hscroll-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  padding-inline: max(1.25rem, calc((100vw - 72rem) / 2 + 2rem));
+  padding-block: 0.5rem 1rem;
+}
+.hscroll-item { width: min(84vw, 26rem); flex: none; scroll-snap-align: center; }
+.hscroll-progress-rail { display: none; height: 2px; border-radius: 9999px; background: var(--line); overflow: hidden; }
+.hscroll-progress { height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); }
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
+    .hscroll {
+      height: calc(100vh + var(--n) * 32vh);
+      padding-block: 0;
+      view-timeline-name: --hscroll;
+      view-timeline-axis: block;
+    }
+    .hscroll-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 4rem; /* clear the fixed nav */
+      overflow: hidden;
+    }
+    .hscroll-viewport { overflow: visible; scroll-snap-type: none; }
+    .hscroll-track {
+      animation: hscroll-slide linear both;
+      animation-timeline: --hscroll;
+      animation-range: contain 0% contain 100%;
+    }
+    .hscroll-item { width: 26rem; }
+    .hscroll-progress-rail { display: block; }
+    .hscroll-progress {
+      animation: hscroll-progress linear both;
+      animation-timeline: --hscroll;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+/* Shorter laptop screens: tighter cards so the pinned row fits the viewport. */
+@media (min-width: 1024px) and (max-height: 879px) {
+  .hscroll .pc-cover { aspect-ratio: 21 / 9; }
+  .hscroll .pc-summary { -webkit-line-clamp: 2; }
+}
+@keyframes hscroll-slide { to { transform: translateX(calc(-100% + 100vw)); } }
+@keyframes hscroll-progress { to { transform: scaleX(1); } }
+
 
 /* Corner brackets for the HUD look */
 .hud-corners {
@@ -159,9 +307,10 @@ body {
 }
 
 /* Scroll-driven reveal: progressive enhancement, no JS. */
+/* Uses `translate` (not `transform`) so hover transforms on the same element still work. */
 @keyframes reveal-in {
-  from { opacity: 0; transform: translateY(22px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; translate: 0 22px; }
+  to { opacity: 1; translate: none; }
 }
 
 @supports (animation-timeline: view()) {
@@ -176,6 +325,10 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .marquee { mask-image: none; }
+  .marquee-track { animation: none !important; flex-wrap: wrap; width: auto; }
+  .marquee-track [aria-hidden="true"] { display: none; }
+  [data-tilt] { transform: none !important; }
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
