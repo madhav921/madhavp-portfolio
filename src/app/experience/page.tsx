@@ -85,7 +85,7 @@ export default function ExperiencePage() {
 
                 <p className="relative mt-5 max-w-3xl leading-relaxed text-fg-muted">{e.summary}</p>
 
-                <div className={cn("relative mt-6 grid gap-4", e.achievementGroups.length > 1 && "lg:grid-cols-3")}>
+                <div className={cn("relative mt-6 grid gap-4", e.achievementGroups.length === 2 && "lg:grid-cols-2", e.achievementGroups.length === 3 && "lg:grid-cols-3", e.achievementGroups.length >= 4 && "md:grid-cols-2")}>
                   {e.achievementGroups.map((g) => (
                     <section key={g.title} className="rounded-xl border border-line bg-white/[0.015] p-5">
                       <h4 className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">{g.title}</h4>

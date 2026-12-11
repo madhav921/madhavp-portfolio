@@ -42,6 +42,43 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
+    title: "Embedded Systems",
+    description: "MCU bring-up and RTOS work on automotive platforms at JLR.",
+    items: [
+      { name: "NXP S32K / S32N", depth: "core" },
+      { name: "ARM Cortex-R52", icon: "siArm", depth: "core" },
+      { name: "FreeRTOS", depth: "core" },
+      { name: "MCU bring-up", depth: "core" },
+      { name: "EB AUTOSAR (Ethernet stack)", depth: "working" },
+      { name: "SPI / GPIO / ADC / UART", depth: "working" },
+    ],
+  },
+  {
+    title: "Automotive Networking",
+    description: "In-vehicle Ethernet across vendors and ECU teams.",
+    items: [
+      { name: "Automotive Ethernet", depth: "core" },
+      { name: "gPTP", depth: "core" },
+      { name: "IEEE 1722 AVTP", depth: "core" },
+      { name: "VLAN / QoS / PCP", depth: "core" },
+      { name: "IP / MAC configuration", depth: "working" },
+      { name: "Broadcom switch SDKs", depth: "working" },
+      { name: "Wireshark", icon: "siWireshark", depth: "working" },
+    ],
+  },
+  {
+    title: "Debug & Automation",
+    description: "Validation tooling, from the bench to the pipeline.",
+    items: [
+      { name: "Python test automation", depth: "core" },
+      { name: "Scapy", depth: "core" },
+      { name: "CI/CD validation", depth: "core" },
+      { name: "Git", icon: "siGit", depth: "core" },
+      { name: "Oscilloscope", depth: "working" },
+      { name: "Digital multimeter", depth: "working" },
+    ],
+  },
+  {
     title: "Backend & APIs",
     description: "Services and data stores that put models into production.",
     items: [
@@ -87,27 +124,27 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: "Programming Languages",
-    description: "Python first; the rest as the system needs.",
+    description: "Python and C/C++ day to day; the rest as the system needs.",
     items: [
       { name: "Python", icon: "siPython", depth: "core" },
       { name: "SQL", depth: "working" },
       { name: "TypeScript", icon: "siTypescript", depth: "working" },
       { name: "JavaScript", icon: "siJavascript", depth: "working" },
-      { name: "C/C++", icon: "siCplusplus", depth: "working" },
+      { name: "C/C++", icon: "siCplusplus", depth: "core" },
       { name: "Bash", icon: "siGnubash", depth: "working" },
       { name: "MATLAB", depth: "working" },
     ],
   },
   {
-    title: "Robotics & Automotive (supporting)",
-    description: "Systems context from JLR, Inter IIT and Team Humanoid.",
+    title: "Robotics (supporting)",
+    description: "Systems context from Inter IIT, Team Humanoid and RubiBot.",
     items: [
       { name: "ROS", icon: "siRos", depth: "working" },
       { name: "Arduino / ESP32", icon: "siArduino", depth: "working" },
       { name: "Inverse kinematics", depth: "working" },
-      { name: "FreeRTOS", depth: "working" },
-      { name: "Automotive Ethernet (gPTP, AVTP)", depth: "working" },
-      { name: "Scapy", depth: "working" },
+      { name: "Dynamixel servos", depth: "working" },
+      { name: "Stepper motors & drivers", depth: "working" },
+      { name: "Fusion 360", depth: "working" },
     ],
   },
 ];

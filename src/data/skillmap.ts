@@ -11,7 +11,7 @@ export interface SkillArea {
   summary: string;
   tier: "primary" | "supporting";
   /** lucide icon key, resolved in the client component */
-  icon: "vision" | "cloud" | "agent" | "chart" | "robot";
+  icon: "vision" | "cloud" | "agent" | "chart" | "chip" | "robot";
   /** Project slugs from projects.ts */
   projects: string[];
   /** Experience slugs from experience.ts */
@@ -30,6 +30,17 @@ export const skillMap: SkillArea[] = [
     projects: ["pashu-aadhaar", "revac", "humanoid-vision", "edge-ai-clinical", "active-colloid-tracking"],
     roles: ["jaguar-land-rover", "frinks-ai", "dr-reddys"],
     tools: ["PyTorch", "YOLOv5/v8", "OpenCV", "CLIP embeddings", "ONNX", "Roboflow", "scikit-learn", "XGBoost"],
+  },
+  {
+    id: "embedded-networking",
+    icon: "chip",
+    title: "Embedded Systems & Vehicle Networking",
+    summary:
+      "MCU bring-up and FreeRTOS on automotive silicon, in-vehicle Ethernet and AVTP across ECU teams, and the validation tooling around them.",
+    tier: "primary",
+    projects: ["revac", "brahma"],
+    roles: ["jaguar-land-rover"],
+    tools: ["NXP S32K/S32N", "Cortex-R52", "FreeRTOS", "EB AUTOSAR", "Automotive Ethernet", "gPTP / AVTP", "Scapy", "Oscilloscope"],
   },
   {
     id: "backend-cloud",
@@ -65,14 +76,14 @@ export const skillMap: SkillArea[] = [
     tools: ["XGBoost", "SARIMAX / ARIMA", "Monte Carlo", "SHAP", "Pandas / Polars", "Plotly", "D3.js"],
   },
   {
-    id: "robotics-automotive",
+    id: "robotics",
     icon: "robot",
-    title: "Robotics & Automotive Systems",
+    title: "Robotics",
     summary:
-      "Hands-on work on robots, sensors and vehicle software — the systems context behind the AI work.",
+      "Robots built for competitions and clubs — arms, a biped and autonomous bots — combining perception, control and hardware.",
     tier: "supporting",
-    projects: ["revac", "humanoid-vision", "brahma", "meshmerize"],
-    roles: ["jaguar-land-rover"],
-    tools: ["ROS", "Arduino / ESP32", "Inverse kinematics", "FreeRTOS", "Automotive Ethernet"],
+    projects: ["revac", "humanoid-vision", "rubibot", "meshmerize"],
+    roles: [],
+    tools: ["ROS", "Arduino / ESP32", "Inverse kinematics", "Dynamixel", "Stepper drivers", "Fusion 360"],
   },
 ];

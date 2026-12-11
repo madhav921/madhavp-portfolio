@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { Fragment, useCallback, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, LayoutGroup, motion, type Variants } from "motion/react";
-import { ArrowUpRight, Bot, ChartSpline, Cloud, Cpu, Plus, ScanEye, X } from "lucide-react";
+import { ArrowUpRight, Bot, BrainCircuit, ChartSpline, Cloud, Cpu, Plus, ScanEye, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export interface SkillBlockData {
   id: string;
-  icon: "vision" | "cloud" | "agent" | "chart" | "robot";
+  icon: "vision" | "cloud" | "agent" | "chart" | "chip" | "robot";
   title: string;
   summary: string;
   tier: "primary" | "supporting";
@@ -17,7 +17,7 @@ export interface SkillBlockData {
   roles: { slug: string; company: string; designation: string; range: string }[];
 }
 
-const ICONS = { vision: ScanEye, cloud: Cloud, agent: Bot, chart: ChartSpline, robot: Cpu } as const;
+const ICONS = { vision: ScanEye, cloud: Cloud, agent: BrainCircuit, chart: ChartSpline, chip: Cpu, robot: Bot } as const;
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /* ---------- viewport helper: 2-column layout from lg (1024px) up ---------- */
@@ -84,6 +84,7 @@ export function SkillBlocks({ areas }: { areas: SkillBlockData[] }) {
                     key={a.id}
                     area={a}
                     open={a.id === openId}
+                    wide={isLg && row.length === 1}
                     dimmed={openId !== null && a.id !== openId}
                     panelId={`${uid}-${a.id}-panel`}
                     titleId={`${uid}-${a.id}-title`}
@@ -120,6 +121,7 @@ export function SkillBlocks({ areas }: { areas: SkillBlockData[] }) {
 function Tile({
   area,
   open,
+  wide,
   dimmed,
   panelId,
   titleId,
@@ -128,6 +130,7 @@ function Tile({
 }: {
   area: SkillBlockData;
   open: boolean;
+  wide: boolean;
   dimmed: boolean;
   panelId: string;
   titleId: string;
@@ -147,7 +150,7 @@ function Tile({
       data-spot
       className={cn(
         "skill-tile card group relative flex w-full flex-col overflow-hidden p-6 text-left sm:p-7",
-        supporting ? "min-h-0 border-dashed bg-none" : "min-h-[15rem] sm:min-h-[16.5rem]",
+        supporting ? "min-h-0 border-dashed bg-none" : wide ? "min-h-[13rem]" : "min-h-[15rem] sm:min-h-[16.5rem]",
         open && "is-open",
         dimmed && "is-dimmed",
       )}
@@ -204,8 +207,8 @@ function Tile({
             ))}
           </span>
           <span className="text-xs text-fg-subtle">
-            {area.projects.length} project{area.projects.length === 1 ? "" : "s"}, {area.roles.length} role
-            {area.roles.length === 1 ? "" : "s"}
+            {area.projects.length} project{area.projects.length === 1 ? "" : "s"}
+            {area.roles.length > 0 && `, ${area.roles.length} role${area.roles.length === 1 ? "" : "s"}`}
             <span className="sr-only"> — {evidence} pieces of evidence. {open ? "Hide details" : "Show details"}</span>
           </span>
         </div>
@@ -310,7 +313,7 @@ function Panel({
             </div>
 
             <div className="grid content-start gap-8">
-              <div>
+              {area.roles.length > 0 && <div>
                 <motion.h4 variants={item} className="text-sm font-medium text-fg">
                   In roles at
                 </motion.h4>
@@ -328,7 +331,7 @@ function Panel({
                     </motion.li>
                   ))}
                 </ul>
-              </div>
+              </div>}
               <div>
                 <motion.h4 variants={item} className="text-sm font-medium text-fg">
                   Tools

@@ -405,6 +405,7 @@ export const projects: Project[] = [
       "CNN orientation estimator (500+ training images) with 0.45° mean squared error — chosen over geometric (71.4%) and point-cloud approaches.",
       "Analytical inverse kinematics, port-lid collision avoidance and quintic-polynomial trajectories, validated in MATLAB/Simulink and Gazebo.",
       "Topology-optimized aluminium endoskeleton (31% lighter), 1:40 cycloidal drives and a spring-recoil safety mechanism.",
+      "Led the IIT Kanpur team (10+ members) across Inter IIT Tech Meet challenges — Gold here, alongside Silver (10.0) and Bronze (11.0) finishes.",
     ],
     overview:
       "REVAC is our team’s answer to Jaguar Land Rover’s robotic charging challenge at Inter IIT Tech Meet 11.0: design and simulate an arm that detects a car’s charging port, reaches it with inverse kinematics, plugs in, and returns home. The solution combined a custom vision stack, analytical motion planning and a compact, low-power mechanical design — and won Gold.",
@@ -495,11 +496,12 @@ export const projects: Project[] = [
     coverImage: "/images/projects/humanoid-vision/cover.svg",
     coverAlt: "Illustration: a point cloud with segmented, measured objects beside a robot arm reaching for a target object.",
     gallery: [],
-    technologies: ["Python", "ROS", "OpenCV", "Depth maps", "Point clouds", "PointNet", "NumPy"],
+    technologies: ["Python", "C++", "ROS", "OpenCV", "Dynamixel", "MATLAB / Simulink", "Depth maps", "Point clouds", "PointNet"],
     metrics: [
+      { value: "21-DOF", label: "biped humanoid" },
       { value: "90.8%", label: "PointNet 4-class accuracy" },
       { value: "5", label: "FIRA HuroCup event pipelines" },
-      { value: "ROS", label: "vision ↔ motion integration" },
+      { value: "₹3L", label: "funding from Noccarc Robotics" },
     ],
     highlights: [
       "FIRA HuroCup event vision in ROS + OpenCV: archery, marathon, sprint, weightlifting and obstacle run.",
@@ -507,6 +509,10 @@ export const projects: Project[] = [
       "Marathon and sprint: contour-based line tracking and line fitting to keep the biped on course; colour-threshold obstacle detection.",
       "Grasping: converting depth maps into 2.5D point clouds, segmenting and measuring objects.",
       "Trained PointNet for four-class 3D object classification at 90.8% accuracy.",
+      "RGB-D point-cloud registration to localise grasp points for FIRA HuroCup events.",
+      "Built the hardware–software interface for Dynamixel servo control; integrated gesture recognition and object tracking.",
+      "Simulated position-control algorithms in Simulink from the robot’s URDF and contributed to LIPM-based dynamic gait generation.",
+      "As Team Head, led Computer Vision & Electronics, supervised a two-tier team, managed an INR 10 lakh budget and secured INR 3 lakh funding from Noccarc Robotics plus industry support from Ansys.",
     ],
     overview:
       "Automi is Team Humanoid’s biped robot, built to compete in FIRA HuroCup events that mimic everyday human tasks. As Team Head for AI & Electronics, I worked on its perception: ROS nodes that turn camera frames into targets, lines and obstacles for each event, and a grasping track that moves from 2D images to 3D understanding with depth maps, point clouds and PointNet.",
@@ -559,6 +565,7 @@ export const projects: Project[] = [
     results: [
       "Perception pipelines for five FIRA HuroCup events on Automi.",
       "90.8% accuracy for four-class 3D object classification with PointNet.",
+      "INR 3 lakh in funding from Noccarc Robotics and industry support from Ansys for the team.",
     ],
     githubUrl: "https://github.com/madhav921/Team_Humanoid_Self",
     githubLabel: "GitHub (Grasping-I)",
@@ -780,7 +787,7 @@ export const projects: Project[] = [
         illustrative: false,
       },
     ],
-    technologies: ["ESP32", "Arduino Nano", "MAX30102 / MAX32664D", "AD8232 ECG", "Flex sensor", "Mobile app"],
+    technologies: ["ESP32", "Arduino Nano", "MAX30102 / MAX32664D", "AD8232 ECG", "Flex sensor", "HC-05 Bluetooth", "Mobile app"],
     metrics: [
       { value: "6", label: "vitals monitored continuously" },
       { value: "₹2,875", label: "prototype cost" },
@@ -788,7 +795,7 @@ export const projects: Project[] = [
     ],
     highlights: [
       "Wearable reading SpO₂, BP and pulse (MAX32664D + MAX30102), ECG (AD8232), respiratory rate (chest flex sensor) and temperature.",
-      "Arduino Nano + ESP32 Wi-Fi streaming vitals to a server and a mobile app for medical staff.",
+      "Integrated six sensors with an Arduino; vitals sent to a central server (HC-05 Bluetooth in the prototype, ESP32 Wi-Fi in the wearable design) and a mobile app for medical staff.",
       "Early-warning risk score across SpO₂, BP, HR, respiration and temperature — Normal / At risk / Alert — with automatic doctor alerts.",
       "Fail-safes: LiPo backup, local buffering during network loss, and flagging of sensor malfunctions.",
       "Designed for end-to-end encrypted health data, with a full business plan and cost model.",
@@ -1006,6 +1013,130 @@ export const projects: Project[] = [
         href: "https://github.com/madhav921/Meshmerize_TechfestIITB/blob/main/Abstract_MM-222116.pdf",
       },
     ],
+  },
+  {
+    slug: "depth-volume-estimation",
+    order: 12,
+    featured: false,
+    title: "Depth-Based Volume Estimation",
+    subtitle: "Object dimensions from depth maps · Inter IIT Bronze",
+    summary:
+      "Estimates the shape, height and volume of objects from a single depth camera — LiDAR depth maps to real-world coordinates, 2.5D point clouds and cross-sections — with PointNet for 3D classification. Bronze at Inter IIT Tech Meet 11.0 (GrowSimplee).",
+    categories: ["Computer Vision", "AI / ML"],
+    context: "Inter IIT Tech Meet 11.0 · Bronze Medal · GrowSimplee problem statement",
+    coverImage: "/images/projects/depth-volume-estimation/cover.svg",
+    coverAlt: "Illustration: a depth map heat grid beside a box wireframe with height, width and depth dimension arrows.",
+    gallery: [],
+    technologies: ["Python", "Kinect V1", "Depth maps", "Point clouds", "OpenCV", "NumPy", "PointNet"],
+    metrics: [
+      { value: "90.8%", label: "PointNet 4-class accuracy" },
+      { value: "2.5D", label: "point clouds from depth" },
+      { value: "Bronze", label: "Inter IIT Tech Meet 11.0" },
+    ],
+    highlights: [
+      "Estimated the shape and volume of regular objects from Kinect V1 LiDAR depth maps.",
+      "Computed real-world coordinates and object height by segmenting variations in the depth map.",
+      "Flattened the 2.5D point cloud to estimate each object’s cross-sectional area through coordinate mapping.",
+      "Trained PointNet to classify objects into four classes at 90.8% accuracy.",
+    ],
+    overview:
+      "Our IIT Kanpur team’s entry to the GrowSimplee problem statement at Inter IIT Tech Meet 11.0, which won Bronze. The pipeline turns a single depth camera’s view into object dimensions: depth map to real-world geometry, then height, footprint and volume, with a 3D classifier to recognise the object type.",
+    problem: "Estimate the shape and volume of objects from a single depth camera, without touching or manually measuring them.",
+    whyItMatters:
+      "Contact-free dimensioning from one inexpensive depth sensor makes measuring objects fast and repeatable.",
+    solution:
+      "Back-project the depth map into real-world coordinates, segment depth variations to get object height, flatten the resulting 2.5D point cloud to measure the cross-section, and combine the two for volume — with PointNet classifying the object’s shape.",
+    architecture: {
+      caption: "Depth map → real-world geometry → height and cross-section → volume and class.",
+      stages: [
+        { label: "Sense", nodes: [{ label: "Kinect V1", detail: "LiDAR depth map" }] },
+        { label: "Reconstruct", nodes: [{ label: "Real-world coordinates", detail: "2.5D point cloud" }] },
+        {
+          label: "Measure",
+          nodes: [
+            { label: "Height", detail: "segmented depth variation" },
+            { label: "Cross-section", detail: "flattened point cloud" },
+          ],
+        },
+        {
+          label: "Output",
+          nodes: [
+            { label: "Volume", detail: "height × area" },
+            { label: "PointNet", detail: "4 classes · 90.8%" },
+          ],
+        },
+      ],
+    },
+    implementation: [
+      "Depth frames from a Kinect V1 converted into real-world (x, y, z) coordinates.",
+      "Objects separated from the background by segmenting variations in depth, giving their height.",
+      "The 2.5D point cloud flattened onto the ground plane to estimate cross-sectional area via coordinate mapping.",
+      "PointNet trained for four-class 3D object classification (90.8%).",
+    ],
+    decisions: {
+      placeholder: "Add engineering decisions (sensor choice, segmentation thresholds, volume formula per shape).",
+    },
+    challenges: {
+      placeholder: "Add challenges (depth noise at object edges, occlusion, calibration).",
+    },
+    results: ["Bronze Medal at Inter IIT Tech Meet 11.0 (GrowSimplee).", "90.8% four-class accuracy with PointNet."],
+  },
+  {
+    slug: "rubibot",
+    order: 13,
+    featured: false,
+    title: "RubiBot",
+    subtitle: "Autonomous Rubik’s cube solver · Robotics Club × Speedcubing Club",
+    summary:
+      "A robot that holds and turns a 3×3×3 cube with six stepper motors, detects the scramble with OpenCV and executes the solve — built from scratch by a 20-member team I mentored.",
+    categories: ["Embedded / Robotics"],
+    context: "Secretary & Project Mentor · Science and Technology Council, IIT Kanpur · 2021 – 2022",
+    coverImage: "/images/projects/rubibot/cover.svg",
+    coverAlt: "Illustration: an isometric 3×3 cube gripped by six stepper-motor shafts, wired to a controller.",
+    gallery: [],
+    technologies: ["Arduino", "C++", "NEMA 23 steppers", "TB6600 drivers", "HC-05 Bluetooth", "OpenCV", "Fusion 360", "3D printing"],
+    metrics: [
+      { value: "6", label: "stepper motors" },
+      { value: "20", label: "members mentored" },
+      { value: "3", label: "CAD iterations" },
+      { value: "₹25K", label: "project budget managed" },
+    ],
+    highlights: [
+      "Mentored 20 members building an autonomous cube-solving robot from scratch.",
+      "Six NEMA 23 stepper motors with TB6600 drivers hold and turn each face of the cube.",
+      "Automated cube-state detection with OpenCV.",
+      "Arduino control with an HC-05 Bluetooth link for data sharing to an app.",
+      "Guided three Fusion 360 CAD designs, 3D printing and integration of the actuation system.",
+    ],
+    overview:
+      "RubiBot was a joint project of IIT Kanpur’s Speedcubing Club and Robotics Club. As Secretary and Project Mentor, I guided a team of 20 through building a robot that solves a 3×3×3 Rubik’s cube on its own — from cubing algorithms and CAD to electronics, assembly and testing on real scrambles.",
+    problem: "Build a robot that can read a scrambled cube and physically solve it, using affordable motors and a microcontroller.",
+    whyItMatters:
+      "It is a compact, complete robotics problem — perception, algorithms, mechanics and electronics — and a hands-on way to teach all of them.",
+    solution:
+      "A frame holding the cube between six stepper-driven grippers, one per face; OpenCV reads the cube’s colours, cubing algorithms from the Speedcubing Club produce the move sequence, and an Arduino drives the steppers through TB6600 drivers.",
+    architecture: {
+      caption: "Read the cube → plan moves → drive six steppers.",
+      stages: [
+        { label: "Sense", nodes: [{ label: "Camera + OpenCV", detail: "cube-state detection" }] },
+        { label: "Plan", nodes: [{ label: "Cubing algorithms", detail: "move sequence" }] },
+        { label: "Control", nodes: [{ label: "Arduino", detail: "HC-05 Bluetooth link" }] },
+        { label: "Actuate", nodes: [{ label: "6× NEMA 23", detail: "via TB6600 drivers" }] },
+      ],
+    },
+    implementation: [
+      "Six-week plan covering cubing algorithms, Arduino programming, Fusion 360 CAD and hardware–software integration.",
+      "Three CAD models of the bot designed in Fusion 360 and 3D-printed.",
+      "Arduino, NEMA 23 stepper motors, TB6600 drivers and an HC-05 Bluetooth module integrated into the system.",
+      "Cubing algorithms developed by the Speedcubing Club executed on the bot.",
+    ],
+    decisions: {
+      placeholder: "Add engineering decisions (gripper design, stepper vs servo, solving method).",
+    },
+    challenges: {
+      placeholder: "Add challenges (gripper slip, motor torque, colour detection under lighting).",
+    },
+    results: ["A working autonomous cube-solving robot built by a 20-member team within a ₹25,000 budget."],
   },
 ];
 

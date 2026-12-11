@@ -18,7 +18,7 @@ export const profile: Profile = {
   positioning: "Software Engineer | Applied AI & Agentic Systems | Backend & Cloud",
   heroLabel: "Software Engineer / Applied AI / Agentic Systems",
   intro:
-    "I’m Madhav, a Software Engineer at Jaguar Land Rover and an IIT Kanpur graduate. I build applied AI systems — computer vision, LLM agents and forecasting — and the backend and cloud platforms that run them in production.",
+    "I’m Madhav, a Software Engineer at Jaguar Land Rover and an IIT Kanpur graduate. I build applied AI systems — computer vision, LLM agents and forecasting — and the backend and cloud platforms that run them in production. At JLR I also work on vehicle platform software: MCU bring-up, FreeRTOS and automotive Ethernet.",
   identityTags: [
     "Applied AI & Computer Vision",
     "Agentic AI & LLM Systems",
@@ -37,7 +37,7 @@ export const profile: Profile = {
     years: "2020 – 2024",
     graduation: "2024",
   },
-  primaryDomains: ["Applied AI / ML", "Agentic & LLM systems", "Backend & cloud", "Computer vision"],
+  primaryDomains: ["Applied AI / ML", "Agentic & LLM systems", "Backend & cloud", "Embedded & vehicle networking"],
   socials: {
     github: "https://github.com/madhav921",
     linkedin: "https://www.linkedin.com/in/madhav-penukonda-7b60b61bb/",

@@ -353,7 +353,72 @@ def gic():
     b.append(f'<text x="806" y="630" font-family="{MONO}" font-size="15" fill="{MUT}">FastAPI · Streamlit · audit trail · feature importance</text>')
     return frame("gic-financial-intelligence","GIC Plan-to-Perform Engine","GIC // FINANCIAL INTELLIGENCE",''.join(b))
 
-for slug,fn in [("pashu-aadhaar",pashu),("incident-triage",triage),("stmtforge",stmt),("humanoid-vision",vision),("gic-financial-intelligence",gic),("edge-ai-clinical",edge),("active-colloid-tracking",colloid)]:
+# 8. Depth-based volume estimation
+def volume():
+    R=random.Random(8); b=[]
+    # depth map heat grid
+    x0,y0,cell=110,170,26
+    b.append(label(x0,y0-24,"KINECT V1 · DEPTH MAP"))
+    for i in range(18):
+        for j in range(18):
+            bx=(i-9.5)/5; by=(j-8)/5
+            inside = abs(i-9)<4 and abs(j-10)<4
+            v = 0.85 if inside else 0.25+0.35*(j/18)+R.uniform(-.05,.05)
+            b.append(f'<rect x="{x0+i*cell}" y="{y0+j*cell}" width="{cell-2}" height="{cell-2}" rx="3" fill="{ACC}" fill-opacity="{max(.05,min(.9,v)):.2f}"/>')
+    b.append(f'<rect x="{x0+5*cell-4}" y="{y0+6*cell-4}" width="{8*cell+6}" height="{8*cell+6}" fill="none" stroke="{FG}" stroke-width="2" stroke-dasharray="10 6"/>')
+    b.append(arrow(610,400,720,400))
+    # isometric box wireframe
+    def iso(x,y,z): return (1080+(x-y)*0.87, 420+(x+y)*0.5-z)
+    X,Y,Z=260,180,220
+    P={k:iso(*v) for k,v in {"a":(0,0,0),"b":(X,0,0),"c":(X,Y,0),"d":(0,Y,0),"e":(0,0,Z),"f":(X,0,Z),"g":(X,Y,Z),"h":(0,Y,Z)}.items()}
+    def poly(keys,fill,op):
+        pts=" ".join(f"{P[k][0]:.0f},{P[k][1]:.0f}" for k in keys)
+        return f'<polygon points="{pts}" fill="{fill}" fill-opacity="{op}" stroke="{ACC}" stroke-width="2.5"/>'
+    b.append(poly("bcgf","#10171b",1)); b.append(poly("dcgh","#0c1013",1)); b.append(poly("efgh",ACC,0.12))
+    # point cloud dots on top
+    for _ in range(160):
+        u,v=R.random(),R.random()
+        x,y=iso(u*X,v*Y,Z)
+        b.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="2.2" fill="{ACC}" fill-opacity="{R.uniform(.3,.8):.2f}"/>')
+    # dimension lines
+    h1=iso(X+45,Y,0); h2=iso(X+45,Y,Z)
+    b.append(f'<line x1="{h1[0]:.0f}" y1="{h1[1]:.0f}" x2="{h2[0]:.0f}" y2="{h2[1]:.0f}" stroke="{FG}" stroke-width="2"/>')
+    b.append(label(h1[0]+18,(h1[1]+h2[1])/2,"HEIGHT",FG))
+    c1=iso(0,Y+45,0); c2=iso(X,Y+45,0)
+    b.append(f'<line x1="{c1[0]:.0f}" y1="{c1[1]:.0f}" x2="{c2[0]:.0f}" y2="{c2[1]:.0f}" stroke="{FG}" stroke-width="2"/>')
+    b.append(label((c1[0]+c2[0])/2-60,(c1[1]+c2[1])/2+46,"CROSS-SECTION",FG))
+    b.append(box(760,110,420,80,"V = h × A","2.5D point cloud → volume",stroke="rgba(67,217,200,0.45)"))
+    return frame("depth-volume-estimation","Depth-Based Volume Estimation","DEPTH // VOLUME ESTIMATION",''.join(b))
+
+# 9. RubiBot
+def rubibot():
+    R=random.Random(9); b=[]
+    cols=["#43d9c8","#e9eef0","#f0716a","#f2c14e","#5b8def","#f29a4e"]
+    def iso(x,y,z): return (560+(x-y)*0.87, 470+(x+y)*0.5-z)
+    n=3; s_=90
+    def face(pts,c):
+        return f'<polygon points="{" ".join(f"{x:.0f},{y:.0f}" for x,y in pts)}" fill="{c}" fill-opacity="0.85" stroke="#07090b" stroke-width="5"/>'
+    for i in range(n):
+        for j in range(n):
+            # top face
+            b.append(face([iso(i*s_,j*s_,n*s_),iso((i+1)*s_,j*s_,n*s_),iso((i+1)*s_,(j+1)*s_,n*s_),iso(i*s_,(j+1)*s_,n*s_)],R.choice(cols)))
+            # left face (y = n*s_)
+            b.append(face([iso(i*s_,n*s_,(n-j)*s_),iso((i+1)*s_,n*s_,(n-j)*s_),iso((i+1)*s_,n*s_,(n-j-1)*s_),iso(i*s_,n*s_,(n-j-1)*s_)],R.choice(cols)))
+            # right face (x = n*s_)
+            b.append(face([iso(n*s_,i*s_,(n-j)*s_),iso(n*s_,(i+1)*s_,(n-j)*s_),iso(n*s_,(i+1)*s_,(n-j-1)*s_),iso(n*s_,i*s_,(n-j-1)*s_)],R.choice(cols)))
+    # stepper motors (6 shafts)
+    c=iso(1.5*s_,1.5*s_,1.5*s_)
+    for ang in range(0,360,60):
+        a=math.radians(ang); x=c[0]+330*math.cos(a); y=c[1]+250*math.sin(a)
+        b.append(f'<line x1="{c[0]+200*math.cos(a):.0f}" y1="{c[1]+170*math.sin(a):.0f}" x2="{x:.0f}" y2="{y:.0f}" stroke="{ACC}" stroke-width="3" stroke-opacity="0.6"/>')
+        b.append(f'<rect x="{x-34:.0f}" y="{y-34:.0f}" width="68" height="68" rx="10" fill="#0c1013" stroke="rgba(220,235,240,0.3)" stroke-width="2"/>')
+        b.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="12" fill="none" stroke="{ACC}" stroke-width="2.5"/>')
+    b.append(box(1060,250,440,90,"ARDUINO","TB6600 × 6 · HC-05",stroke="rgba(67,217,200,0.45)"))
+    b.append(box(1060,400,440,90,"NEMA 23 × 6","one stepper per face"))
+    b.append(box(1060,550,440,90,"OPENCV","cube-state detection"))
+    return frame("rubibot","RubiBot","RUBIBOT // CUBE SOLVER",''.join(b))
+
+for slug,fn in [("pashu-aadhaar",pashu),("incident-triage",triage),("stmtforge",stmt),("humanoid-vision",vision),("gic-financial-intelligence",gic),("edge-ai-clinical",edge),("active-colloid-tracking",colloid),("depth-volume-estimation",volume),("rubibot",rubibot)]:
     d=os.path.join(OUT,slug); os.makedirs(d,exist_ok=True)
     svg=os.path.join(d,"cover.svg")
     open(svg,"w").write(fn())

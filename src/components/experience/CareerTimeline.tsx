@@ -5,9 +5,10 @@ import { cn } from "@/lib/utils";
 const milestones = [
   { when: "2020", title: "IIT Kanpur", detail: "B.Tech, Chemical Engineering", mark: "IITK", kind: "edu" },
   { when: "2021 – 2023", title: "Team Humanoid", detail: "Team Head · AI & Electronics", mark: "HUM", kind: "lead" },
-  { when: "IIT Kanpur", title: "Active-matter research", detail: "CV pipeline → Physics of Fluids", mark: "RES", kind: "research" },
+  { when: "Dec 2022 – Apr 2023", title: "FrinksAI", detail: "Computer Vision Research Intern", mark: "FAI", kind: "intern" },
   { when: "May – Jul 2023", title: "Dr. Reddy’s", detail: "Data Science Intern · EEG ML", mark: "DRL", kind: "intern" },
   { when: "Dec 2023 – Feb 2024", title: "Brilliant Mode", detail: "AI Software Engineer Intern", mark: "BM", kind: "intern" },
+  { when: "From 2024", title: "Active-matter research", detail: "CV pipeline → Physics of Fluids", mark: "RES", kind: "research" },
   { when: "Jul 2024 – now", title: "Jaguar Land Rover", detail: "Software Engineer (SDE-2)", mark: "JLR", kind: "now" },
 ] as const;
 
@@ -22,7 +23,7 @@ export function CareerTimeline() {
         aria-hidden
         className="absolute left-[27px] top-2 bottom-2 w-px bg-gradient-to-b from-line-strong via-accent/50 to-accent lg:left-0 lg:right-0 lg:top-[27px] lg:bottom-auto lg:h-px lg:w-auto lg:bg-gradient-to-r"
       />
-      <ol className="relative grid gap-6 lg:grid-cols-6 lg:gap-4">
+      <ol className="relative grid gap-6 lg:grid-cols-7 lg:gap-4">
         {milestones.map((m, i) => {
           const now = m.kind === "now";
           return (

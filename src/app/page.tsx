@@ -214,7 +214,7 @@ export default function HomePage() {
               </div>
             </div>
             <p className="mt-6 text-sm leading-relaxed text-fg-muted">{jlr.summary}</p>
-            <ul className="mt-6 grid gap-3 sm:grid-cols-3">
+            <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {jlr.achievementGroups.map((g) => (
                 <li key={g.title} className="rounded-lg border border-line bg-white/[0.015] p-4">
                   <p className="text-sm font-medium text-fg">{g.title}</p>
