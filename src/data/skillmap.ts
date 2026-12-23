@@ -49,7 +49,7 @@ export const skillMap: SkillArea[] = [
     summary:
       "Serverless and containerised services, APIs, vector search and data pipelines that put models into production.",
     tier: "primary",
-    projects: ["pashu-aadhaar", "gic-financial-intelligence", "incident-triage", "stmtforge", "fifa-dashboard"],
+    projects: ["nexus", "pashu-aadhaar", "gic-financial-intelligence", "incident-triage", "stmtforge", "fifa-dashboard"],
     roles: ["jaguar-land-rover", "brilliant-mode"],
     tools: ["AWS (Lambda, SageMaker, OpenSearch)", "FastAPI", "NestJS", "Docker", "Terraform", "Streamlit", "SQL"],
   },
@@ -60,7 +60,7 @@ export const skillMap: SkillArea[] = [
     summary:
       "Multi-agent workflows with tool use, RAG copilots, local LLMs and VLM-driven diagnostics.",
     tier: "primary",
-    projects: ["incident-triage", "pashu-aadhaar", "stmtforge"],
+    projects: ["nexus", "incident-triage", "pashu-aadhaar", "stmtforge"],
     roles: ["jaguar-land-rover", "brilliant-mode"],
     tools: ["MCP", "Multi-agent orchestration", "RAG", "Amazon Bedrock", "Ollama", "GPT-4 / LLaMA", "Qwen-VL"],
   },

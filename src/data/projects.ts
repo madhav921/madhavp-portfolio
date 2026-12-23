@@ -5,7 +5,7 @@ import type { Project, ProjectCategory } from "@/types";
  *
  * Rules followed here:
  *  - Every metric and claim comes from the resume (via the portfolio brief) or,
- *    for StmtForge, from the public PyPI listing.
+ *    for StmtForge and Nexus, from the public PyPI listing and repository.
  *  - Anything not yet supplied is a `{ placeholder: "..." }` value. Placeholders
  *    are visible in `npm run dev` and hidden in production builds.
  *  - Cover images are original illustrations, not product screenshots.
@@ -22,8 +22,142 @@ export const projectCategories: ProjectCategory[] = [
 
 export const projects: Project[] = [
   {
-    slug: "pashu-aadhaar",
+    // Facts from the public repo: README, docs/EVALUATION.md, reports/benchmark.md.
+    slug: "nexus",
     order: 1,
+    featured: true,
+    title: "Nexus",
+    subtitle: "Agentic incident intelligence & root-cause analysis · open source",
+    summary:
+      "Investigates production incidents across logs, metrics, traces and deployments, ranks root-cause hypotheses with cited evidence, and verifies human-approved fixes against telemetry.",
+    categories: ["Agentic AI", "Software Engineering"],
+    context: "Personal project · open source",
+    coverImage: "/images/projects/nexus/cover.webp",
+    coverAlt:
+      "Screenshot of the Nexus operations terminal: service watchlist, main metric chart and incident feed.",
+    gallery: [
+      {
+        src: "/images/projects/nexus/hypotheses.webp",
+        alt: "Nexus hypotheses view listing competing root causes with supporting and contradicting evidence.",
+        caption: "Competing hypotheses, each with evidence for and against.",
+        illustrative: false,
+      },
+      {
+        src: "/images/projects/nexus/evidence.webp",
+        alt: "Nexus evidence explorer showing the records behind an investigation.",
+        caption: "Evidence IDs point back to real log, metric, trace and change records.",
+        illustrative: false,
+      },
+      {
+        src: "/images/projects/nexus/remediation.webp",
+        alt: "Nexus remediation view after an approved fix was verified.",
+        caption: "A fix is only marked verified after the degraded signals recover.",
+        illustrative: false,
+      },
+    ],
+    technologies: [
+      "Python",
+      "LangGraph",
+      "MCP",
+      "FastAPI",
+      "PostgreSQL + pgvector",
+      "OpenTelemetry",
+      "Celery / Redis",
+      "React",
+      "Docker",
+    ],
+    metrics: [
+      { value: "15", label: "typed, audited MCP tools" },
+      { value: "80", label: "scenario synthetic benchmark" },
+      { value: "4", label: "LLM adapters, or none" },
+    ],
+    highlights: [
+      "LangGraph investigation: triage, parallel specialist agents, hypothesis validation, human approval and verification.",
+      "15 role-checked, time-limited diagnostic tools, shared by the agents and external MCP clients.",
+      "Every hypothesis cites supporting and contradicting evidence; evidence IDs invented by an LLM are dropped.",
+      "Deterministic analysis runs first, so it works with no LLM at all.",
+      "Checkpointed runs resume without collecting evidence again.",
+    ],
+    overview:
+      "Nexus investigates an incident the way a careful SRE does. It pulls logs, metrics, traces, deployment changes and network-sensor events for the incident window, compares them with a baseline, builds competing root-cause hypotheses, proposes allowlisted fixes that a human must approve, and checks post-fix telemetry to say whether the fix worked.",
+    problem:
+      "During an incident the hard questions are what started it, what is only a symptom, and whether the fix worked. Dashboards show many correlated red lines, and LLM chat over raw logs can give confident answers with nothing to back them up.",
+    whyItMatters:
+      "An on-call engineer can only act on an AI diagnosis they can check. Showing the evidence, including what contradicts the conclusion, makes that possible.",
+    solution:
+      "Keep observed facts, derived correlations, AI-generated hypotheses and verified conclusions separate. Run deterministic analysis first, give agents narrow typed tools rather than raw access, and require human approval before any action.",
+    architecture: {
+      caption: "Telemetry → deterministic analysis → agent investigation → human approval → verification.",
+      stages: [
+        {
+          label: "Sources",
+          nodes: [
+            { label: "Logs, metrics, traces", detail: "OpenTelemetry · log files" },
+            { label: "Changes + network", detail: "deploys · Zeek · Suricata" },
+          ],
+        },
+        {
+          label: "Deterministic analysis",
+          nodes: [{ label: "Signals", detail: "log templates · anomalies · trace origin" }],
+        },
+        {
+          label: "Agents",
+          nodes: [
+            { label: "LangGraph engine", detail: "parallel specialists · checkpoints" },
+            { label: "Tool registry + MCP", detail: "15 typed tools" },
+          ],
+        },
+        {
+          label: "Decide",
+          nodes: [{ label: "Hypotheses", detail: "evidence for and against" }],
+        },
+        {
+          label: "Act",
+          nodes: [
+            { label: "Human approval", detail: "allowlisted fixes only" },
+            { label: "Verification", detail: "post-fix telemetry" },
+          ],
+        },
+      ],
+      supporting: [{ label: "PostgreSQL · pgvector · Redis · Celery", detail: "storage, retrieval, workers" }],
+    },
+    implementation: [
+      "Drain3 log-template mining, robust z-score metric anomalies with onset detection, and trace failure-origin analysis.",
+      "Hybrid retrieval over runbooks and past incidents: vector search and BM25 fused with reciprocal rank fusion.",
+      "OpenAI-compatible, Anthropic, Gemini and Ollama adapters with structured output, retries, fallback and cost tracking.",
+      "Argon2id passwords, rotating refresh tokens with reuse detection, role-based access, tenant isolation and redaction.",
+      "Live investigation progress over server-sent events in a React operations terminal.",
+    ],
+    decisions: [
+      {
+        title: "Deterministic first, LLM second",
+        body: "Statistical analysis finds the signals, so the system still works, cheaply and repeatably, when no model is configured.",
+      },
+      {
+        title: "Correlation is not cause",
+        body: "A hypothesis becomes verified only after an approved fix measurably restores the degraded signals.",
+      },
+      {
+        title: "Modular monolith",
+        body: "One image plus workers running the same code keeps deployment simple, while storage ports let agents read from either the built-in database or live OpenSearch, Prometheus and Tempo.",
+      },
+    ],
+    challenges: [
+      "Telling the originating service apart from the services that only show symptoms.",
+      "Evaluating with missing signals: the harder benchmark scenarios remove traces, metrics, logs or change events.",
+      "Avoiding false alarms, which the benchmark checks with healthy control scenarios.",
+    ],
+    results: [
+      "Identified the root cause in every faulted scenario of its own 80-scenario simulated benchmark. These faults come from the project’s simulator, so this is not an estimate of production accuracy.",
+      "Runs three ways: a CLI on a log file, a simulated incident, or the full Docker platform.",
+    ],
+    githubUrl: "https://github.com/madhav921/Nexus",
+    liveDemoUrl: "https://nexus-incident-intelligence-three.vercel.app",
+    documentationUrl: "https://github.com/madhav921/Nexus#readme",
+  },
+  {
+    slug: "pashu-aadhaar",
+    order: 2,
     featured: true,
     title: "Pashu-Aadhaar",
     subtitle: "Serverless AI identity platform for livestock",
@@ -134,7 +268,7 @@ export const projects: Project[] = [
   },
   {
     slug: "incident-triage",
-    order: 2,
+    order: 3,
     featured: true,
     title: "Multi-Agent Log Intelligence",
     subtitle: "Agentic incident triage & root-cause investigation",
@@ -226,7 +360,7 @@ export const projects: Project[] = [
   },
   {
     slug: "stmtforge",
-    order: 6,
+    order: 7,
     featured: true,
     title: "StmtForge",
     subtitle: "Privacy-first financial statement parser · open source",
@@ -340,7 +474,7 @@ export const projects: Project[] = [
   },
   {
     slug: "revac",
-    order: 3,
+    order: 4,
     featured: true,
     title: "REVAC",
     subtitle: "Robotic Electric Vehicle Autonomous Charger · Inter IIT Gold",
@@ -485,7 +619,7 @@ export const projects: Project[] = [
   },
   {
     slug: "humanoid-vision",
-    order: 5,
+    order: 6,
     featured: false,
     title: "Automi Humanoid Vision",
     subtitle: "Robot perception for Team Humanoid, IIT Kanpur",
@@ -572,7 +706,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gic-financial-intelligence",
-    order: 4,
+    order: 5,
     featured: true,
     title: "GIC Plan-to-Perform Engine",
     subtitle: "Commodity forecasting & financial intelligence platform",
@@ -644,7 +778,7 @@ export const projects: Project[] = [
   },
   {
     slug: "edge-ai-clinical",
-    order: 7,
+    order: 8,
     featured: false,
     title: "Edge-AI Clinical Vision",
     subtitle: "Thermal-imaging diagnostics on the edge",
@@ -707,7 +841,7 @@ export const projects: Project[] = [
   },
   {
     slug: "active-colloid-tracking",
-    order: 9,
+    order: 10,
     featured: false,
     title: "Active Colloid Tracking",
     subtitle: "Computer vision for soft-matter research",
@@ -763,7 +897,7 @@ export const projects: Project[] = [
   },
   {
     slug: "brahma",
-    order: 8,
+    order: 9,
     featured: false,
     title: "BRAHMA",
     subtitle: "Biometric Rapid Automatic Health Monitoring Assistant · Inter IIT Silver",
@@ -862,7 +996,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fifa-dashboard",
-    order: 10,
+    order: 11,
     featured: false,
     title: "FIFA Visual Analytics Dashboard",
     subtitle: "Interactive D3 dashboard for 140K+ player records",
@@ -946,7 +1080,7 @@ export const projects: Project[] = [
   },
   {
     slug: "meshmerize",
-    order: 11,
+    order: 12,
     featured: false,
     title: "Meshmerize Line-Maze Robot",
     subtitle: "Autonomous maze-solving line follower · Techfest IIT Bombay",
@@ -1016,7 +1150,7 @@ export const projects: Project[] = [
   },
   {
     slug: "depth-volume-estimation",
-    order: 12,
+    order: 13,
     featured: false,
     title: "Depth-Based Volume Estimation",
     subtitle: "Object dimensions from depth maps · Inter IIT Bronze",
@@ -1083,7 +1217,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rubibot",
-    order: 13,
+    order: 14,
     featured: false,
     title: "RubiBot",
     subtitle: "Autonomous Rubik’s cube solver · Robotics Club × Speedcubing Club",
