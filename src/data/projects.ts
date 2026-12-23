@@ -22,20 +22,26 @@ export const projectCategories: ProjectCategory[] = [
 
 export const projects: Project[] = [
   {
-    // Facts from the public repo: README, reports/openrca2.md, docs/EVALUATION.md.
+    // Facts from the public repo: README, reports/iot23.md, reports/openrca2.md, docs/HOW_IT_WORKS.md.
     slug: "nexus",
     order: 1,
     featured: true,
     title: "Nexus",
-    subtitle: "Agentic incident intelligence & root-cause analysis · open source",
+    subtitle: "Network Event eXamination and Understanding System · open source",
     summary:
-      "Investigates incidents across logs, metrics, traces and deployments, and ranks root causes with cited evidence. Names the exact root cause in 66.5% of 296 held-out cases of the public OpenRCA 2.0 benchmark, with no LLM.",
+      "Reads network traffic records and explains what is wrong: which device is misbehaving, or which connection between two services is failing, with the evidence. Tested on real malware traffic and on 296 held-out service faults, with no LLM.",
     categories: ["Agentic AI", "Software Engineering"],
     context: "Personal project · open source",
-    coverImage: "/images/projects/nexus/cover.webp",
+    coverImage: "/images/projects/nexus/network.webp",
     coverAlt:
-      "Screenshot of the Nexus operations terminal: service watchlist, main metric chart and incident feed.",
+      "Screenshot of the Nexus network traffic page listing DNS tunnelling, brute-force and port-scan findings with the reason for each.",
     gallery: [
+      {
+        src: "/images/projects/nexus/cover.webp",
+        alt: "Nexus operations terminal with a service watchlist, main metric chart and incident feed.",
+        caption: "Service view: the likely origin is selected first, not the loudest symptom.",
+        illustrative: false,
+      },
       {
         src: "/images/projects/nexus/hypotheses.webp",
         alt: "Nexus hypotheses view listing competing root causes with supporting and contradicting evidence.",
@@ -57,22 +63,27 @@ export const projects: Project[] = [
     ],
     technologies: [
       "Python",
+      "Zeek",
+      "Suricata",
+      "OpenTelemetry",
       "LangGraph",
       "MCP",
       "FastAPI",
       "PostgreSQL + pgvector",
-      "OpenTelemetry",
       "Celery / Redis",
       "React",
       "Docker",
     ],
     metrics: [
-      { value: "66.5%", label: "exact root cause, OpenRCA 2.0" },
-      { value: "296", label: "held-out cases, tested once" },
+      { value: "0.97", label: "F1 on unseen malware traffic, was 0.72" },
+      { value: "66.5%", label: "exact service fault, 296 held-out cases" },
       { value: "15", label: "typed, audited MCP tools" },
     ],
     highlights: [
-      "Public benchmark: 66.5% exact root cause (service and fault type) on held-out cases, against 14.5% for blaming the loudest service.",
+      "Device traffic: rules over Zeek and Suricata events find port scans, calls to malware control servers, floods, DNS tunnelling, brute force and lateral movement.",
+      "Service calls: comparing both ends of every call separates time lost on the network from time lost inside a service.",
+      "Real malware traffic (IoT-23): F1 0.967 on six families it had not seen, up from 0.716. A simple connection-count rule ties it.",
+      "Service faults (OpenRCA 2.0): exact service and fault type in 66.5% of held-out cases, against 14.5% for blaming the loudest service.",
       "LangGraph investigation: triage, parallel specialist agents, hypothesis validation, human approval and verification.",
       "15 role-checked, time-limited diagnostic tools, shared by the agents and external MCP clients.",
       "Every hypothesis cites supporting and contradicting evidence; evidence IDs invented by an LLM are dropped.",
@@ -80,26 +91,29 @@ export const projects: Project[] = [
       "Checkpointed runs resume without collecting evidence again.",
     ],
     overview:
-      "Nexus investigates an incident the way a careful SRE does. It pulls logs, metrics, traces, deployment changes and network-sensor events for the incident window, compares them with a baseline, builds competing root-cause hypotheses, proposes allowlisted fixes that a human must approve, and checks post-fix telemetry to say whether the fix worked.",
+      "Nexus works on two levels of a network. For devices, it reads Zeek and Suricata records and flags the ones that scan, flood or keep calling an outside server. For services, it compares both ends of every call to find where time or replies are lost. It then ranks competing explanations, proposes allowlisted fixes that a human must approve, and checks afterwards whether the fix worked.",
     problem:
-      "During an incident the hard questions are what started it, what is only a symptom, and whether the fix worked. Dashboards show many correlated red lines, and LLM chat over raw logs can give confident answers with nothing to back them up.",
+      "When a network misbehaves the hard questions are where it started, what is only a symptom, and whether the fix worked. Dashboards show many correlated red lines, and LLM chat over raw logs can give confident answers with nothing to back them up.",
     whyItMatters:
       "An on-call engineer can only act on an AI diagnosis they can check. Showing the evidence, including what contradicts the conclusion, makes that possible.",
     solution:
       "Keep observed facts, derived correlations, AI-generated hypotheses and verified conclusions separate. Run deterministic analysis first, give agents narrow typed tools rather than raw access, and require human approval before any action.",
     architecture: {
-      caption: "Telemetry → deterministic analysis → agent investigation → human approval → verification.",
+      caption: "Traffic and service telemetry → deterministic analysis → investigation → human approval → verification.",
       stages: [
         {
           label: "Sources",
           nodes: [
-            { label: "Logs, metrics, traces", detail: "OpenTelemetry · log files" },
-            { label: "Changes + network", detail: "deploys · Zeek · Suricata" },
+            { label: "Network traffic", detail: "Zeek · Suricata" },
+            { label: "Services", detail: "OpenTelemetry · logs · deploys" },
           ],
         },
         {
           label: "Deterministic analysis",
-          nodes: [{ label: "Signals", detail: "log templates · anomalies · trace origin" }],
+          nodes: [
+            { label: "Traffic rules", detail: "scans · beaconing · floods · DNS" },
+            { label: "Call paths + signals", detail: "both ends of a call · anomalies" },
+          ],
         },
         {
           label: "Agents",
@@ -123,6 +137,8 @@ export const projects: Project[] = [
       supporting: [{ label: "PostgreSQL · pgvector · Redis · Celery", detail: "storage, retrieval, workers" }],
     },
     implementation: [
+      "Per-device traffic rules on connection, DNS, HTTP and alert records, with Community ID linking what Zeek and Suricata saw of the same connection.",
+      "IoT-23 evaluator that streams the authors’ labelled Zeek logs and removes the labels before parsing.",
       "Drain3 log-template mining, robust z-score metric anomalies with onset detection, and trace failure-origin analysis.",
       "Hybrid retrieval over runbooks and past incidents: vector search and BM25 fused with reciprocal rank fusion.",
       "OpenAI-compatible, Anthropic, Gemini and Ollama adapters with structured output, retries, fallback and cost tracking.",
@@ -142,7 +158,7 @@ export const projects: Project[] = [
       },
       {
         title: "Tune on one split, test once",
-        body: "Rules were tuned on 159 development cases. The code was then frozen and run once on 296 test cases, so the reported score is not a tuned one.",
+        body: "Rules were tuned on development data only. The code was then frozen and run once on the held-out part: 12 traffic captures with six unseen malware families, and 296 service faults.",
       },
       {
         title: "Modular monolith",
@@ -150,18 +166,25 @@ export const projects: Project[] = [
       },
     ],
     challenges: [
+      "Telling malware that calls its control server from a device that is only retrying. Nexus uses that label too often: 287 of 814 were right.",
       "Telling the originating service apart from the services that only show symptoms.",
       "Faults that look alike: packet corruption shows up as packet loss, and a JVM that runs out of memory looks like any other restart. Nexus finds the service but not the exact fault.",
       "Several faults at once. Nexus usually names one of them.",
       "Avoiding false alarms, checked with healthy control scenarios in the simulator.",
     ],
     results: [
+      "IoT-23, 12 held-out captures of real device traffic: 96.7% of malicious device-windows flagged at 96.6% precision, F1 0.967, up from 0.716.",
+      "On the same captures, flagging any device with 20 or more connections in five minutes scores the same (0.966). What Nexus adds is a stated reason, and its port-scan label was right 682 of 682 times.",
       "OpenRCA 2.0, 296 held-out cases: exact root cause in 66.5% (95% CI 61.0–71.7%) and the correct service in 88.2%, scored with the benchmark authors’ own code.",
-      "On the same cases, a loudest-service baseline reaches 14.5%, and Nexus without call-path analysis 21.6%.",
-      "Limits: the faults are injected, and development and test cases come from the same three systems, so this does not predict accuracy in production.",
+      "On those service faults, a loudest-service baseline reaches 14.5%, and Nexus without call-path analysis 21.6%.",
+      "Limits: the malware traffic comes from one lab, and the service faults are injected into the same three systems used for development. Neither predicts accuracy in production. Nexus reads Zeek and Suricata output and does not decode packets itself.",
       "Its own 80-scenario simulator is now only a regression suite, not an accuracy claim.",
     ],
-    resources: [{ label: "Benchmark report", href: "https://github.com/madhav921/Nexus/blob/main/reports/openrca2.md" }],
+    resources: [
+      { label: "How it works without an LLM", href: "https://github.com/madhav921/Nexus/blob/main/docs/HOW_IT_WORKS.md" },
+      { label: "Network traffic report", href: "https://github.com/madhav921/Nexus/blob/main/reports/iot23.md" },
+      { label: "Service fault report", href: "https://github.com/madhav921/Nexus/blob/main/reports/openrca2.md" },
+    ],
     githubUrl: "https://github.com/madhav921/Nexus",
     liveDemoUrl: "https://nexus-incident-intelligence-three.vercel.app",
     documentationUrl: "https://github.com/madhav921/Nexus#readme",
