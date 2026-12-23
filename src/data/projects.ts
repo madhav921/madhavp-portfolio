@@ -22,14 +22,14 @@ export const projectCategories: ProjectCategory[] = [
 
 export const projects: Project[] = [
   {
-    // Facts from the public repo: README, docs/EVALUATION.md, reports/benchmark.md.
+    // Facts from the public repo: README, reports/openrca2.md, docs/EVALUATION.md.
     slug: "nexus",
     order: 1,
     featured: true,
     title: "Nexus",
     subtitle: "Agentic incident intelligence & root-cause analysis · open source",
     summary:
-      "Investigates production incidents across logs, metrics, traces and deployments, ranks root-cause hypotheses with cited evidence, and verifies human-approved fixes against telemetry.",
+      "Investigates incidents across logs, metrics, traces and deployments, and ranks root causes with cited evidence. Names the exact root cause in 66.5% of 296 held-out cases of the public OpenRCA 2.0 benchmark, with no LLM.",
     categories: ["Agentic AI", "Software Engineering"],
     context: "Personal project · open source",
     coverImage: "/images/projects/nexus/cover.webp",
@@ -67,11 +67,12 @@ export const projects: Project[] = [
       "Docker",
     ],
     metrics: [
+      { value: "66.5%", label: "exact root cause, OpenRCA 2.0" },
+      { value: "296", label: "held-out cases, tested once" },
       { value: "15", label: "typed, audited MCP tools" },
-      { value: "80", label: "scenario synthetic benchmark" },
-      { value: "4", label: "LLM adapters, or none" },
     ],
     highlights: [
+      "Public benchmark: 66.5% exact root cause (service and fault type) on held-out cases, against 14.5% for blaming the loudest service.",
       "LangGraph investigation: triage, parallel specialist agents, hypothesis validation, human approval and verification.",
       "15 role-checked, time-limited diagnostic tools, shared by the agents and external MCP clients.",
       "Every hypothesis cites supporting and contradicting evidence; evidence IDs invented by an LLM are dropped.",
@@ -126,6 +127,8 @@ export const projects: Project[] = [
       "Hybrid retrieval over runbooks and past incidents: vector search and BM25 fused with reciprocal rank fusion.",
       "OpenAI-compatible, Anthropic, Gemini and Ollama adapters with structured output, retries, fallback and cost tracking.",
       "Argon2id passwords, rotating refresh tokens with reuse detection, role-based access, tenant isolation and redaction.",
+      "Call-path analysis compares both ends of every call to separate time lost inside a service from time lost between services.",
+      "Benchmark harness on OpenRCA 2.0 with the authors’ scorer: hashed case names, no access to the answer files, a frozen test split.",
       "Live investigation progress over server-sent events in a React operations terminal.",
     ],
     decisions: [
@@ -138,19 +141,27 @@ export const projects: Project[] = [
         body: "A hypothesis becomes verified only after an approved fix measurably restores the degraded signals.",
       },
       {
+        title: "Tune on one split, test once",
+        body: "Rules were tuned on 159 development cases. The code was then frozen and run once on 296 test cases, so the reported score is not a tuned one.",
+      },
+      {
         title: "Modular monolith",
         body: "One image plus workers running the same code keeps deployment simple, while storage ports let agents read from either the built-in database or live OpenSearch, Prometheus and Tempo.",
       },
     ],
     challenges: [
       "Telling the originating service apart from the services that only show symptoms.",
-      "Evaluating with missing signals: the harder benchmark scenarios remove traces, metrics, logs or change events.",
-      "Avoiding false alarms, which the benchmark checks with healthy control scenarios.",
+      "Faults that look alike: packet corruption shows up as packet loss, and a JVM that runs out of memory looks like any other restart. Nexus finds the service but not the exact fault.",
+      "Several faults at once. Nexus usually names one of them.",
+      "Avoiding false alarms, checked with healthy control scenarios in the simulator.",
     ],
     results: [
-      "Identified the root cause in every faulted scenario of its own 80-scenario simulated benchmark. These faults come from the project’s simulator, so this is not an estimate of production accuracy.",
-      "Runs three ways: a CLI on a log file, a simulated incident, or the full Docker platform.",
+      "OpenRCA 2.0, 296 held-out cases: exact root cause in 66.5% (95% CI 61.0–71.7%) and the correct service in 88.2%, scored with the benchmark authors’ own code.",
+      "On the same cases, a loudest-service baseline reaches 14.5%, and Nexus without call-path analysis 21.6%.",
+      "Limits: the faults are injected, and development and test cases come from the same three systems, so this does not predict accuracy in production.",
+      "Its own 80-scenario simulator is now only a regression suite, not an accuracy claim.",
     ],
+    resources: [{ label: "Benchmark report", href: "https://github.com/madhav921/Nexus/blob/main/reports/openrca2.md" }],
     githubUrl: "https://github.com/madhav921/Nexus",
     liveDemoUrl: "https://nexus-incident-intelligence-three.vercel.app",
     documentationUrl: "https://github.com/madhav921/Nexus#readme",
